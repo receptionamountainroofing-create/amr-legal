@@ -64,10 +64,7 @@ for x in ['Interior items in the Travelers estimate (TV Room) were not performed
 'Warranty: Silicone Roofing System - 8-Year Workmanship; parapet cap restoration - 3-Year Workmanship; decorative tile reset - 7-Year Workmanship.',
 'Completion photos: see the attached Completion Photo Report.']:
     s.append(Paragraph('&bull; '+x,B))
-cert=[Paragraph('CERTIFICATE OF COMPLETION',H)]
-cert.append(Paragraph('The undersigned certify that the work described above at 2662 Prado Del Sol Ave, Las Cruces, NM 88011 has been completed.',B));cert.append(Spacer(1,22))
-sg=Table([['______________________________','__________________________','______________'],['Homeowner Signature','Printed Name','Date'],['','',''],['______________________________','__________________________','______________'],['Contractor Signature','Taylor Gibbs, Owner','Date']],colWidths=[2.9*inch,2.6*inch,2*inch])
-sg.setStyle(TableStyle([('FONTSIZE',(0,0),(-1,-1),8),('TOPPADDING',(0,3),(-1,3),14)]));cert+=[sg,Spacer(1,6),Paragraph('Authorized by: A Mountain Roofing LLC, Taylor Gibbs, Owner',B)];s.append(KeepTogether(cert))
+s.append(Spacer(1,8));s.append(Paragraph('Authorized by: A Mountain Roofing LLC, Taylor Gibbs, Owner',B))
 doc=SimpleDocTemplate(OUT,pagesize=letter,leftMargin=0.5*inch,rightMargin=0.5*inch,topMargin=0.45*inch,bottomMargin=0.6*inch)
 doc.build(s,onFirstPage=foot,onLaterPages=foot)
 print(OUT,A,Bt,A+Bt)

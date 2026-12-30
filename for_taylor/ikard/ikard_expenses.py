@@ -14,11 +14,11 @@ E = [
 ("E-05","2026-09-24","Foxworth-Galbraith (quote 21746, ref Majestic Ridge A)",1324.72,[("Unit A interior doors: 1 fiberglass 6-panel exterior, 8 Colonist interior, 2 bifolds",1324.72,"")],"Bought per Taylor"),
 ("E-06","2026-09-22","McCoy's Las Cruces (invoice 24323065)",21.85,[("Roof fabric and granules - porch roof",21.85,"")],"Porch roof"),
 ("E-07","2026-11-01","Home Depot",13.00,[("Light bulbs (4)",13.00,"")],"Per Taylor, no receipt"),
+("E-08","2026-09-27","Home Depot (order WN71730722)",214.43,[("Porch roof - Henry 289 roof sealant (4), ElastoTape, hose",214.43,"")],"Email receipt"),
 ("E-04","2026-12-04","Foxworth-Galbraith (SO 20261950)",1324.71,[("Unit B interior doors: 1 fiberglass 6-panel exterior, 8 Colonist interior, 2 bifolds",1324.71,"")],"Matches Foxworth quote 21751, ref 2927 Majestic Ridge B"),
 ]
 # Email purchases that are probably NOT this job (questions)
 EQ = [
-("Home Depot 9/27","Henry 289 roof sealant (4), ElastoTape, hose",214.43),
 ]
 
 def cat(d):
@@ -104,11 +104,11 @@ d=[['Date','Store','Item','Reason','Amount']]+[[dt[5:].replace('-','/'),p(v,S),p
 d.append(['','','','TOTAL EXCLUDED',m(sum(x[3] for x in excl))])
 f.append(tbl(d,[0.5*inch,1.8*inch,2.6*inch,1.6*inch,0.9*inch],bold_last=True))
 f.append(p('Also left out: Home Depot and Lowe\'s email orders marked for other jobs (Arnold Palmer Ct, Alamogordo, T or C, Winchester Rd, Deming, Datura), garage pegboard and shop lights, and an HVAC service call for another customer.',S))
-f.append(p('Not counted yet - Taylor to confirm',H2))
+if ques or EQ: f.append(p('Not counted yet - Taylor to confirm',H2))
 d=[['Date','Store','Item','Amount']]+[[dt[5:].replace('-','/'),p(v,S),p(i,S),m(a)] for dt,v,i,a in sorted(ques)]
 d+= [['',p(a,S),p(b,S),m(c)] for a,b,c in EQ]
 d.append(['','','TOTAL IF ALL ADDED',m(sum(x[3] for x in ques)+sum(x[2] for x in EQ))])
-f.append(tbl(d,[0.5*inch,2.2*inch,3.4*inch,1.0*inch],bold_last=True))
+if ques or EQ: f.append(tbl(d,[0.5*inch,2.2*inch,3.4*inch,1.0*inch],bold_last=True))
 f.append(Spacer(1,6))
 f.append(p('Notes: (1) Unit A interior doors from Foxworth counted at quote 21746 price per Taylor. (2) 6 ceiling fans and 4 exterior lights confirmed. (3) Light bulbs $13 per Taylor, no receipt. (4) One paper Home Depot receipt (9/23 10:50 AM) has the total covered; the subtotal is used.',S))
 doc.build(f)

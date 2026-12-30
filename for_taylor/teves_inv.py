@@ -45,7 +45,7 @@ def table(its,start,label):
 ta,A=table(items,1,'TOTAL - PART A (CLAIM WORK)')
 s.append(ta)
 s.append(Paragraph('PART B: NOT PART OF CLAIM - REQUESTED AND PAID BY HOMEOWNER',H))
-tile=[('Front decorative tile - detach and reset existing tile (10.00 SQ + 10% waste) with new underlayment, battens, drip edge, bird stop and ridge mortar','11.00 SQ','$725.00',7975.00)]
+tile=[('Front decorative tile - detach and reset existing tile (10.00 SQ + 10% waste) over new high-temp ice and water shield with Stinger synthetic underlayment over it; battens, drip edge, bird stop and ridge mortar','11.00 SQ','$725.00',7975.00)]
 tb,Bt=table(tile,6,'TOTAL - PART B (HOMEOWNER)')
 s.append(tb)
 s.append(Spacer(1,4))

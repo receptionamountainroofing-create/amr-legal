@@ -32,7 +32,7 @@ info=Table([[Paragraph('<b>Insured</b>',B),Paragraph('John Teves',B),Paragraph('
 [Paragraph('<b>Claim Professional</b>',B),Paragraph('Stephan Hertel',B),Paragraph('<b>Date Completed</b>',B),Paragraph('December 26, 2026',B)]],colWidths=[1.25*inch,2.35*inch,1.3*inch,2.6*inch])
 info.setStyle(TableStyle([('GRID',(0,0),(-1,-1),0.4,colors.grey),('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,0),(0,-1),LB),('BACKGROUND',(2,0),(2,-1),LB)]))
 s+=[info,Paragraph('SUMMARY',H),
-Paragraph('All work at the property is complete. The flat roof was pressure washed, defects were repaired, all penetrations were sealed with mastic and embedded mesh, and a Silicone Roofing System (Uniflex Silicone 44 with bleed-blocker primer) was installed over the entire flat roof. The parapet caps were restored the full length. The photos below document the completed work. This report accompanies Final Invoice INV-2026-TEVES-FINAL.',B),
+Paragraph('All work at the property is complete. The flat roof was pressure washed, defects were repaired, all penetrations were sealed with mastic and embedded mesh, and a Silicone Roofing System (Uniflex Silicone 44 with bleed-blocker primer) was installed over the entire flat roof. The parapet caps were restored the full length. At the front decorative tile, requested and paid for by the homeowner, the tile was detached, high-temp ice and water shield and Stinger synthetic underlayment were installed, and the tile was reset. The photos below document the completed work. This report accompanies Final Invoice INV-2026-TEVES-FINAL.',B),
 Paragraph('PART A: CLAIM WORK - SILICONE ROOFING SYSTEM AND PARAPET CAPS',H),
 grid([('a1.jpg','Overhead view - Silicone Roofing System complete on all flat roof sections, parapet caps restored'),
 ('a2.jpg','Aerial view - completed flat roof, parapet caps and penetrations')],2,3.6*inch,2.7*inch),
@@ -42,8 +42,8 @@ grid([('a3.jpg','Crew completing parapet cap restoration and penetration detail'
 ('a5.jpg','Parapet cap restored full length - silicone on roof side')],3,2.4*inch,3.4*inch),
 Paragraph('PART B: FRONT DECORATIVE TILE - REQUESTED AND PAID BY HOMEOWNER (NOT PART OF CLAIM)',H),
 grid([('b1.jpg','Tile detached - roof deck exposed'),
-('b2.jpg','New underlayment installed'),
-('b3.jpg','New underlayment and flashing at skylight before tile reset')],3,2.4*inch,3.4*inch),
+('b3.jpg','High-temp ice and water shield installed over the deck, including around the skylight'),
+('b2.jpg','Stinger synthetic underlayment installed over the ice and water shield before the tile was reset')],3,2.4*inch,3.4*inch),
 Spacer(1,8),Paragraph('Prepared by: A Mountain Roofing LLC, Taylor Gibbs, Owner',B)]
 SimpleDocTemplate(OUT,pagesize=letter,leftMargin=0.5*inch,rightMargin=0.5*inch,topMargin=0.45*inch,bottomMargin=0.6*inch).build(s,onFirstPage=foot,onLaterPages=foot)
 print(OUT)

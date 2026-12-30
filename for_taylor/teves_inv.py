@@ -1,0 +1,61 @@
+from reportlab.lib.pagesizes import letter
+from reportlab.platypus import KeepTogether, SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib import colors
+from reportlab.lib.units import inch
+import os
+D=os.path.dirname(os.path.abspath(__file__))+'/teves'
+OUT=D+'/INVOICE_Teves_2662_Prado_Del_Sol_Travelers_JGA8317.pdf'
+NAVY=colors.HexColor('#1f3864');LB=colors.HexColor('#e8edf5')
+B=ParagraphStyle('b',fontName='Helvetica',fontSize=8.8,leading=11.2)
+H=ParagraphStyle('h',fontName='Helvetica-Bold',fontSize=10.5,leading=13,textColor=NAVY,spaceBefore=7,spaceAfter=3)
+T=ParagraphStyle('t',fontName='Helvetica-Bold',fontSize=13,leading=16,textColor=NAVY,spaceAfter=4)
+def foot(c,d):
+    c.saveState();c.setFont('Helvetica',7);c.drawCentredString(letter[0]/2,0.4*inch,'A Mountain Roofing LLC | 7690 Eagle Vista St, Las Cruces, NM 88012 | (575) 640-0794 | NM License #419991 | Page %d'%d.page);c.restoreState()
+m=lambda v:'${:,.2f}'.format(v)
+items=[('Pressure wash and prep entire flat roof surface','2,083.00 SF','$0.40',833.20),
+('Repair blisters and roof defects; seal all penetrations with mastic and embedded reinforcing mesh - 11 scuppers, 9 exhaust caps, 9 pipe jacks (incl. 2 split boot), 1 dome skylight, 7 roof jacks, A/C stands and drains','1.00 LS','$1,250.48',1250.48),
+('Silicone Roofing System - Uniflex Silicone 44 with bleed-blocker primer, applied to 44-mil dry film thickness over the entire flat roof','20.83 SQ','$475.00',9894.25),
+('Parapet caps - remove loose stucco, bonding agent, embedded fiberglass mesh and Unibond Foam Kote, full length of all caps; seal cap-to-roof transitions','260.00 LF','$12.50',3250.00),
+('Exterior stucco crack repair - open, clean, bond, mesh and patch','40.00 EA','$90.00',3600.00)]
+sub=round(sum(i[3] for i in items),2);tax=round(sub*0.0839,2);tot=round(sub+tax,2)
+s=[]
+s.append(Paragraph('A MOUNTAIN ROOFING LLC',ParagraphStyle('x',fontName='Helvetica-Bold',fontSize=15,textColor=NAVY,leading=18)))
+s.append(Paragraph('7690 Eagle Vista St, Las Cruces, NM 88012 | (575) 640-0794 | reception.amountainroofing@gmail.com | NM License #419991',B))
+s.append(Spacer(1,6));s.append(Paragraph('FINAL INVOICE - INSURANCE CLAIM',T))
+info=Table([[Paragraph('<b>Invoice No.</b>',B),Paragraph('INV-2026-TEVES-FINAL',B),Paragraph('<b>Invoice Date</b>',B),Paragraph('December 30, 2026',B)],
+[Paragraph('<b>Carrier</b>',B),Paragraph('Travelers',B),Paragraph('<b>Claim No.</b>',B),Paragraph('JGA8317',B)],
+[Paragraph('<b>Claim Professional</b>',B),Paragraph('Stephan Hertel',B),Paragraph('<b>Carrier Estimate</b>',B),Paragraph('JOHN_TEVES_2, dated 9/24/2026',B)],
+[Paragraph('<b>Insured</b>',B),Paragraph('John Teves',B),Paragraph('<b>Property</b>',B),Paragraph('2662 Prado Del Sol Ave, Las Cruces, NM 88011',B)],
+[Paragraph('<b>Work Status</b>',B),Paragraph('Complete',B),Paragraph('<b>Date Completed</b>',B),Paragraph('____________________',B)]],colWidths=[1.25*inch,2.35*inch,1.3*inch,2.6*inch])
+info.setStyle(TableStyle([('GRID',(0,0),(-1,-1),0.4,colors.grey),('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,0),(0,-1),LB),('BACKGROUND',(2,0),(2,-1),LB)]))
+s.append(info)
+s.append(Paragraph('SCOPE OF REPAIR',H))
+s.append(Paragraph('The Travelers estimate dated 9/24/2026 provides for removal and replacement of the flat roof (20.83 SQ). With the insured\'s approval, the flat roof was instead restored with a fully adhered Silicone Roofing System over the existing roof, after pressure washing, defect repair and sealing of every penetration. The parapet caps were restored the full length and the exterior stucco cracks were repaired. All work below is complete.',B))
+s.append(Paragraph('COMPLETED WORK',H))
+rows=[[Paragraph('<b>#</b>',B),Paragraph('<b>Description</b>',B),Paragraph('<b>Qty</b>',B),Paragraph('<b>Unit Price</b>',B),Paragraph('<b>Total</b>',B)]]
+for k,(d,q,u,t) in enumerate(items):rows.append([str(k+1),Paragraph(d,B),q,u,m(t)])
+rows+=[['','Line Item Total','','',m(sub)],['','NM Gross Receipts Tax (8.39%)','','',m(tax)],['','TOTAL INVOICE','','',m(tot)]]
+n=len(items)
+t=Table(rows,colWidths=[0.3*inch,4.6*inch,0.85*inch,0.85*inch,0.9*inch])
+t.setStyle(TableStyle([('GRID',(0,0),(-1,n),0.4,colors.grey),('BACKGROUND',(0,0),(-1,0),LB),('VALIGN',(0,0),(-1,-1),'TOP'),('ALIGN',(2,0),(-1,-1),'RIGHT'),('FONTSIZE',(0,0),(-1,-1),8.8),('ALIGN',(1,n+1),(1,-1),'RIGHT'),('FONTNAME',(0,-1),(-1,-1),'Helvetica-Bold'),('LINEABOVE',(0,-1),(-1,-1),0.8,NAVY)]))
+s.append(t)
+s.append(Paragraph('CLAIM PAYMENT SUMMARY',H))
+ps=[['Travelers Replacement Cost Value (9/24/2026)','$26,496.46'],['Less Deductible','($2,500.00)'],['Net Claim (Actual Cash Value less deductible)','$19,131.19'],['Recoverable Depreciation withheld','$4,865.27'],['Payments received by A Mountain Roofing LLC to date','$0.00']]
+pt=Table(ps,colWidths=[5.6*inch,1.9*inch])
+pt.setStyle(TableStyle([('GRID',(0,0),(-1,-1),0.4,colors.grey),('ALIGN',(1,0),(1,-1),'RIGHT'),('FONTSIZE',(0,0),(-1,-1),8.8),('BACKGROUND',(0,3),(-1,3),LB),('FONTNAME',(0,3),(-1,3),'Helvetica-Bold')]))
+s.append(pt);s.append(Spacer(1,4))
+s.append(Paragraph('<b>Request:</b> The repairs are complete. Please release the recoverable depreciation of <b>$4,865.27</b> on Claim JGA8317, payable to the insured and A Mountain Roofing LLC.',B))
+s.append(Paragraph('NOTES',H))
+for x in ['Work not part of this claim (front decorative tile reset) was requested by the insured and is billed to the insured separately. It is not included in this invoice.',
+'Interior items in the Travelers estimate (TV Room) were not performed by A Mountain Roofing LLC and are not included in this invoice.',
+'Warranty: Silicone Roofing System - 8-Year Workmanship; parapet cap restoration - 3-Year Workmanship.',
+'Completion photos are available on request.']:
+    s.append(Paragraph('&bull; '+x,B))
+cert=[Paragraph('CERTIFICATE OF COMPLETION',H)]
+cert.append(Paragraph('The undersigned certify that the work described above at 2662 Prado Del Sol Ave, Las Cruces, NM 88011 has been completed.',B));cert.append(Spacer(1,22))
+sg=Table([['______________________________','__________________________','______________'],['Homeowner Signature','Printed Name','Date'],['','',''],['______________________________','__________________________','______________'],['Contractor Signature','Taylor Gibbs, Owner','Date']],colWidths=[2.9*inch,2.6*inch,2*inch])
+sg.setStyle(TableStyle([('FONTSIZE',(0,0),(-1,-1),8),('TOPPADDING',(0,3),(-1,3),14)]));cert+=[sg,Spacer(1,6),Paragraph('Authorized by: A Mountain Roofing LLC, Taylor Gibbs, Owner',B)];s.append(KeepTogether(cert))
+doc=SimpleDocTemplate(OUT,pagesize=letter,leftMargin=0.5*inch,rightMargin=0.5*inch,topMargin=0.45*inch,bottomMargin=0.6*inch)
+doc.build(s,onFirstPage=foot,onLaterPages=foot)
+print(OUT,sub,tax,tot)

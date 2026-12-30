@@ -27,7 +27,8 @@ info=Table([[Paragraph("<font color='#1F3A5F'><b>Owner</b></font><br/>Saguaro Un
 info.setStyle([("BACKGROUND",(0,0),(-1,-1),LIGHT),("VALIGN",(0,0),(-1,-1),"TOP"),("TOPPADDING",(0,0),(-1,-1),6),("BOTTOMPADDING",(0,0),(-1,-1),6)])
 s+=[info,Paragraph("SCOPE OF WORK - HAIL DAMAGE: FOAM ROOF, ROOFTOP EQUIPMENT AND SHINGLE MANSARD",hb)]
 steps=["<b>Clean and prep:</b> pressure wash the entire roof, roof edges and around all rooftop equipment; full dry time before work.",
-"<b>Foam spot repair:</b> repair every hail impact and every damaged and exposed foam area across the roof with new foam, including by hand around every rooftop unit, curb, pipe, conduit, gas line and skylight.",
+"<b>Scarify:</b> hail impacts are spread across the entire roof surface; scarify the entire foam roof down to sound foam, including by hand around every rooftop unit, curb, pipe, conduit, gas line and skylight; all grindings vacuumed and hauled off.",
+"<b>Re-foam:</b> new sprayed polyurethane foam over the entire scarified roof to restore thickness and drainage. A core sample shows sound foam over the existing roof and deck.",
 "<b>Silicone Roofing System:</b> primer and Uniflex Silicone 44 over the entire roof to manufacturer-required thickness for one continuous, waterproof roof.",
 "<b>Rooftop equipment:</b> detach and reset the 3 evaporative coolers and the AC unit with a crane; reset condensate lines; flash every unit curb and every stand leg with new pitch pans.",
 "<b>Kitchen exhaust fan:</b> detach and reset the kitchen exhaust fan; flash the curb.",
@@ -38,9 +39,10 @@ for i,x in enumerate(steps,1): s.append(Paragraph("%d. %s"%(i,x),n))
 F=D("5659"); MS=D("18.36"); MW=D("20.20"); P=D("306")
 L=[("ROOF",),
  ("Clean with pressure/chemical spray","5,659","SF",D("0.38"),F),
- ("Foam spot repair - fill hail impacts and repair damaged and exposed foam areas","5,659","SF",D("1.85"),F),
- ("Roofer - labor to repair foam around roof penetrations, HVAC, electrical and gas conduit","6","HR",D("135.74"),D("6")),
- ("Roofer - labor to repair foam around skylights","2.5","HR",D("135.74"),D("2.5")),
+ ("Scarify sprayed polyurethane foam roofing (SPF)","5,659","SF",D("1.17"),F),
+ ("Re-coat with sprayed polyurethane foam roofing (SPF)","5,659","SF",D("6.30"),F),
+ ("Roofer - labor to scarify around roof penetrations, HVAC, electrical and gas conduit","6","HR",D("135.74"),D("6")),
+ ("Roofer - labor to scarify around skylights","2.5","HR",D("135.74"),D("2.5")),
  ("Silicone Roofing System - elastomeric roof primer","56.59","SQ",D("90.65"),D("56.59")),
  ("Silicone Roofing System - Uniflex Silicone 44, elastomeric roof system (includes 10% waste)","62.25","SQ",D("186.75"),D("62.25")),
  ("ROOFTOP EQUIPMENT",),
@@ -66,7 +68,7 @@ L=[("ROOF",),
  ("Drip edge","306","LF",D("3.11"),P),
  ("R&amp;R counterflashing - apron flashing at roof-to-mansard transition","306","LF",D("11.49"),P),
  ("GENERAL",),
- ("Dumpster load - approx. 30 yards, 5-7 tons","1","EA",D("871.00"),D("1")),
+ ("Dumpster load - approx. 30 yards, 5-7 tons","2","EA",D("871.00"),D("2")),
  ("Roofing permit","1","EA",D("200.00"),D("1")),
  ("Supervision / project management","12","HR",D("72.06"),D("12"))]
 rows=[[Paragraph(x,nb if i==0 else nbr) for i,x in enumerate(["Description","Qty","Unit","Unit Price","Amount"])]]
@@ -94,12 +96,14 @@ sig=Table([[Paragraph("Owner signature: ______________________________<br/><br/>
 sig.setStyle([("VALIGN",(0,0),(-1,-1),"TOP"),("TOPPADDING",(0,0),(-1,-1),10)])
 s.append(KeepTogether([Paragraph("Warranty",hb),W1,Spacer(1,10),sig]))
 PH="/home/user/amr-legal/for_taylor/cactus_cafe/photos/"
-caps=[("1_overview","Roof overview"),("2_equipment","Rooftop units, pipes and vents"),("3_foam_cooler","Exposed foam next to evaporative cooler"),("4_hail_impacts","Hail impact marks in the foam surface"),("5_roof_edge","Roof edge - surface loss"),("6_mansard","Shingle mansard and roof edge metal")]
+caps=[("1_overview","Roof overview"),("2_equipment","Rooftop units, pipes and vents"),("3_foam_cooler","Exposed foam next to evaporative cooler"),("4_hail_impacts","Hail impact marks in the foam surface"),("5_roof_edge","Roof edge - surface loss"),("6_mansard","Shingle mansard and roof edge metal"),("7_core_depth","Core sample - foam depth measured"),("8_core_foam_layer","Core sample - foam layer"),("9_core_layers","Core sample - foam over existing roof and deck"),("10_core_patched","Core sample location sealed")]
 cells=[]
 for f,c in caps:
-    cells.append([RLImage(PH+f+".jpg",width=W*0.48,height=W*0.36),Paragraph(c,ParagraphStyle("cap",parent=n,fontSize=8.5,alignment=1))])
+    from PIL import Image as PI
+    iw,ih=PI.open(PH+f+".jpg").size; sc=min(W*0.48/iw,W*0.36/ih)
+    cells.append([RLImage(PH+f+".jpg",width=iw*sc,height=ih*sc),Paragraph(c,ParagraphStyle("cap",parent=n,fontSize=8.5,alignment=1))])
 grid=[]
-for i in range(0,6,2):
+for i in range(0,len(cells),2):
     grid.append([cells[i][0],cells[i+1][0]]); grid.append([cells[i][1],cells[i+1][1]])
 g=Table(grid,colWidths=[W*0.5,W*0.5]); g.setStyle([("ALIGN",(0,0),(-1,-1),"CENTER"),("VALIGN",(0,0),(-1,-1),"TOP"),("BOTTOMPADDING",(0,0),(-1,-1),4)])
 s+=[PageBreak(),Paragraph("PHOTOS",hb),g]

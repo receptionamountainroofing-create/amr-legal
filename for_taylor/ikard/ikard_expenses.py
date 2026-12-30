@@ -83,7 +83,8 @@ FL=[("Interior paint and texture (2,514 sq ft x $3.50)",8799),("Interior doors",
 per_apt=sum(x[1] for x in FL)
 fl_total=per_apt*2+2250+3727
 mat_extra=1596.00+380.00
-lab=1620.00+1440.00
+crew=2220.00
+lab=1620.00+1440.00+crew
 f.append(p('Materials and labor - no markup',H2))
 d=[['','Amount'],
  [p('<b>MATERIALS</b>',S),''],
@@ -98,6 +99,7 @@ d=[['','Amount'],
  [p('Stone wall pointing - 1,491 x $2.50',S),m(3727)],
  [p('Porch roof: pressure wash, prep, leveler and Silicone Roofing System - 3 men x 3 days @ $180',S),m(1620.00)],
  [p('Final clean-out of units - 4 men x 2 days @ $180',S),m(1440.00)],
+ [p('Crew pay - Patas, Gordo, Juanito (foreman notes total)',S),m(crew)],
  [p('<b>Total labor</b>',S),m(lab+fl_total)],
  [p('<b>MATERIAL AND LABOR</b>',S),''],
  [p('Add 4 exterior water spigots - material and labor, flat',S),m(425.00)],

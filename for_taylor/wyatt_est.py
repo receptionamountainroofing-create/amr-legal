@@ -53,17 +53,25 @@ s.append(Paragraph('Authorized by: A Mountain Roofing LLC, Taylor Gibbs, Owner',
 old=['Rake edge - rake trim and edge fasteners','Rake trim corner lifting and loose; patched panel at edge','Panel end lap with failed patch and rust staining','Rusted exposed fasteners','Vents sealed only with mastic - mastic cracked, vent rusted','Mastic patch across ribs cracked and lifting','Pipe sealed only with mastic, rusted pipe','Vent stack rusted, layered mastic and tape, no boot','Panel edge - rusted fastener washers','Panel end lap - sealant failed, lap lifting','Panel end lap - failed sealant and old patch','End lap with tar patch, rust at lap and fasteners','Panel end lap and rusted fasteners','Rusted fastener heads','Vent stack rusted at roof line, mastic flashing','Patched section, rusted fasteners','Roof edge and HVAC units','Rusted fastener','Vent stack rusted, mastic flashing failing','Backed-out fastener / open hole at panel edge','Open fastener holes and rust at edge panel','Open screw hole - missing fastener','Antenna mast sealed with mastic - failing','Building front','End lap - rusted fasteners, sealant failed','Rake trim bent and loose at corner','Rusted fastener','Antenna mast on roof - overview','HVAC curb - rust and patched sealant','Panel edge - rusted fasteners']
 new=['Underside of roof - open fastener holes with rust','Underside - open fastener hole, rust at hole','Underside - rusted open fastener holes across panels','Underside - open fastener holes at panel ribs','Vent stack sealed at base - touch up sealant edges','End lap sealed - rust at fasteners, re-screw needed','Vent stack sealed at base','Pipe sealed at base - touch up sealant edges','Exhaust fan curb - touch up sealant at curb base','Pipe sealed at base - rust staining on panel','Panel end laps - touch up sealant, rust at laps','End lap - sealant separating, loose fastener','Roof overview - sealed laps, rusted fasteners','Roof overview - end laps, rust staining']
 more=['End lap - rusted fasteners, re-screw needed','Vent stack sealed at base','Pipe sealed at base','Exhaust fan curb - open lap next to curb, touch up needed','Open fastener holes and rusted fasteners','Wire penetration sealed - rust staining on panel','Panel laps - rusted fasteners at lap','Panel laps - rust at laps and fasteners','Panel laps and fasteners sealed','Panel side lap and fasteners sealed']
-ph=[('n%02d.jpg'%(i+1),c) for i,c in enumerate(new)]+[('m%02d.jpg'%(i+1),c) for i,c in enumerate(more)]
-s.append(PageBreak());s.append(Paragraph('INSPECTION PHOTOS',H))
-cells=[]
-for k,(f,c) in enumerate(ph):
-    w,h=PI.open(P+f).size;mw,mh=2.3*inch,1.85*inch;r=min(mw/w,mh/h)
-    cells.append([Image(P+f,w*r,h*r),Paragraph('Photo %d. %s'%(k+1,c),C)])
-grid=[cells[i:i+3] for i in range(0,len(cells),3)]
-grid[-1]+=[''] * (3-len(grid[-1]))
-g=Table(grid,colWidths=[2.5*inch]*3)
-g.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('ALIGN',(0,0),(-1,-1),'CENTER'),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
-s.append(g)
+cap={('n%02d.jpg'%(i+1)):c for i,c in enumerate(new)}
+cap.update({('m%02d.jpg'%(i+1)):c for i,c in enumerate(more)})
+groups=[('1. Roof Overview','Current condition of the roof after the rake trim was fastened down and the pipes were sealed.',['n13.jpg','n14.jpg']),
+('2. Sealant Touch-Ups Needed','Areas where sealant is thin, separating or open and needs to be touched up (Estimate Item 1).',['n09.jpg','m04.jpg','n11.jpg','n12.jpg','n05.jpg','n08.jpg']),
+('3. Re-Screw Needed - Roof Surface','Rusted, loose and missing fasteners across the roof (Estimate Item 2).',['n06.jpg','m01.jpg','m05.jpg','m07.jpg','m08.jpg','n10.jpg']),
+('4. Re-Screw Needed - Underside of Roof','From inside the building, open fastener holes and rust are visible through the panels (Estimate Item 2).',['n01.jpg','n02.jpg','n03.jpg','n04.jpg']),
+('5. Pipes and Penetrations Sealed','Pipes, vent stacks and penetrations are sealed at the roof line.',['n07.jpg','m02.jpg','m03.jpg','m06.jpg','m09.jpg','m10.jpg'])]
+G=ParagraphStyle('g',parent=B,textColor=colors.HexColor('#444444'),spaceAfter=4)
+s.append(PageBreak());s.append(Paragraph('PHOTO REPORT',T))
+k=0
+for title,desc,fs in groups:
+    cells=[]
+    for f in fs:
+        k+=1;w,h=PI.open(P+f).size;mw,mh=2.3*inch,1.75*inch;r=min(mw/w,mh/h)
+        cells.append([Image(P+f,w*r,h*r),Paragraph('Photo %d. %s'%(k,cap[f]),C)])
+    grid=[cells[i:i+3] for i in range(0,len(cells),3)];grid[-1]+=['']*(3-len(grid[-1]))
+    g=Table(grid,colWidths=[2.5*inch]*3)
+    g.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('ALIGN',(0,0),(-1,-1),'CENTER'),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
+    s.append(KeepTogether([Paragraph(title,H),Paragraph(desc,G),g]))
 doc=SimpleDocTemplate(OUT,pagesize=letter,leftMargin=0.5*inch,rightMargin=0.5*inch,topMargin=0.45*inch,bottomMargin=0.6*inch)
 doc.build(s,onFirstPage=foot,onLaterPages=foot)
 print(OUT)

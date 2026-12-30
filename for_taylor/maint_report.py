@@ -7,7 +7,7 @@ from decimal import Decimal as D
 from PIL import Image
 import os, sys
 PH=sys.argv[1]
-OUT="/home/user/amr-legal/for_taylor/maint/MAINTENANCE_REPORT_Flat_Roof_Las_Cruces_2026-12-30.pdf"
+OUT="/home/user/amr-legal/for_taylor/maint/MAINTENANCE_REPORT_Campos_6676_Blackbird_Rd_Las_Cruces_2026-12-30.pdf"
 ss=getSampleStyleSheet(); B=ss["BodyText"]; B.fontSize=9.5; B.leading=12.5
 H=ParagraphStyle("h",parent=ss["Heading2"],fontSize=12,spaceBefore=8,spaceAfter=4,textColor=colors.HexColor("#1f3b5a"))
 S=ParagraphStyle("s",parent=B,fontSize=7.5,leading=9,textColor=colors.grey)
@@ -16,11 +16,11 @@ el=[]
 hdr=Table([[Paragraph("<b>A Mountain Roofing LLC</b><br/>NM Contractor License #419991<br/>7690 Eagle Vista St, Las Cruces, NM 88012<br/>(575) 640-0794",B),
  Paragraph("<b>ROOF MAINTENANCE REPORT</b><br/>Date: December 30, 2026",ParagraphStyle("r",parent=B,alignment=2))]],colWidths=[3.7*inch,3.3*inch])
 el+= [hdr,Spacer(1,8)]
-info=Table([["Customer","____________________________________"],["Property","____________________________________, Las Cruces, NM 88012"],["Roof type","Flat roof, granulated modified bitumen roll roofing, with canales"]],colWidths=[1.1*inch,5.9*inch])
+info=Table([["Customer","Geo Campos | (575) 495-6136 | ag13campos@gmail.com"],["Property","6676 Blackbird Rd, Las Cruces, NM 88012"],["Builder","Arista (new-build home)"],["Roof type","Flat roof, granulated modified bitumen roll roofing, with canales"]],colWidths=[1.1*inch,5.9*inch])
 info.setStyle(TableStyle([("FONT",(0,0),(0,-1),"Helvetica-Bold",9),("FONT",(1,0),(1,-1),"Helvetica",9),("GRID",(0,0),(-1,-1),0.4,colors.lightgrey),("BACKGROUND",(0,0),(0,-1),colors.HexColor("#eef2f6"))]))
 el+=[info]
 el+=[Paragraph("Inspection Findings",H)]
-for t in ["<b>Canales.</b> The roofing is not sealed correctly where the canale liners meet the roof and the parapet walls. There are open gaps and voids at the canale throats and sides, separated roofing at the edges of the metal, and debris built up inside the canales. Water running off the roof can get behind the roofing at these points.",
+for t in ["<b>Purpose.</b> Roof inspection and maintenance on the new-build home to keep the roof in good condition and maintain the warranty.<br/><br/><b>Canales.</b> The roofing is not sealed correctly where the canale liners meet the roof and the parapet walls. There are open gaps and voids at the canale throats and sides, separated roofing at the edges of the metal, and debris built up inside the canales. Water running off the roof can get behind the roofing at these points.",
 "<b>Pipe penetrations and problem areas.</b> Pipe penetrations and five areas of the roof need to be sealed, including open laps where the roll roofing has separated and exposed nail heads."]:
     el.append(Paragraph(t,B)); el.append(Spacer(1,4))
 el+=[Paragraph("Scope of Work",H)]

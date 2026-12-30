@@ -23,7 +23,7 @@ hdr=Table([[Paragraph("A Mountain Roofing LLC",t1),Paragraph("<b>ESTIMATE</b>",P
 hdr.setStyle([("VALIGN",(0,0),(-1,-1),"TOP"),("LINEBELOW",(0,1),(-1,1),1.4,NAVY),("BOTTOMPADDING",(0,1),(-1,1),6)])
 s+=[hdr,Spacer(1,8)]
 info=Table([[Paragraph("<font color='#1F3A5F'><b>Owner</b></font><br/>Saguaro Unlimited LLC<br/>Attn: Marco Molina<br/>218 W Cedar St<br/>Deming, NM 88030",n),
- Paragraph("<font color='#1F3A5F'><b>Property</b></font><br/>Cactus Cafe (restaurant)<br/>218 W Cedar St, Deming, NM 88030<br/>Flat commercial roof - 5,659 SF (56.59 SQ), 306 LF perimeter<br/>Shingle mansard - 6 ft around the full perimeter (1,836 SF)<br/>Rooftop: 3 evaporative coolers, 1 AC unit, kitchen exhaust fan, 3 turbines, 2 skylights<br/>Insurance carrier / claim #: ____________________",n)]],colWidths=[W*0.42,W*0.58])
+ Paragraph("<font color='#1F3A5F'><b>Property</b></font><br/>Cactus Cafe (restaurant)<br/>218 W Cedar St, Deming, NM 88030<br/>Flat commercial roof - 5,659 SF (56.59 SQ), 306 LF perimeter<br/>Shingle mansard - 6 ft, near-vertical, around the full perimeter (1,836 SF)<br/>Rooftop: 3 evaporative coolers, 1 AC unit, kitchen exhaust fan, 2 turbines, 3 skylights (1 octagon dome, 2 flat), 5 pipe vents<br/>Insurance carrier / claim #: ____________________",n)]],colWidths=[W*0.42,W*0.58])
 info.setStyle([("BACKGROUND",(0,0),(-1,-1),LIGHT),("VALIGN",(0,0),(-1,-1),"TOP"),("TOPPADDING",(0,0),(-1,-1),6),("BOTTOMPADDING",(0,0),(-1,-1),6)])
 s+=[info,Paragraph("SCOPE OF WORK - HAIL DAMAGE: FOAM ROOF, ROOFTOP EQUIPMENT AND SHINGLE MANSARD",hb)]
 steps=["<b>Clean and prep:</b> pressure wash the entire roof, roof edges and around all rooftop equipment; full dry time before work.",
@@ -44,10 +44,10 @@ L=[("Roof1 - Flat Roof (SPF)","5,659.00 Surface Area &nbsp;&nbsp; 56.59 Number o
  ("Scarify Sprayed Polyurethane Foam Roofing (SPF)","Hail impacts spread across the entire roof surface.",F,"SF",D("1.17")),
  ("Re-coat with Sprayed Polyurethane Foam Roofing (SPF)","Core sample: sound foam over existing roof and wood deck.",F,"SF",D("6.30")),
  ("Roofer - per hour","Labor to scarify around roof penetrations and HVAC, and electrical and gas conduit.",D("6"),"HR",D("135.74")),
- ("Roofer - per hour","Labor to scarify around skylights.",D("2.5"),"HR",D("135.74")),
+ ("Roofer - per hour","Labor to scarify around skylights (3).",D("3"),"HR",D("135.74")),
  ("Silicone Roofing System - Elastomeric roof primer","",D("56.59"),"SQ",D("90.65")),
  ("Silicone Roofing System - Uniflex Silicone 44 (elastomeric roof system)","Includes 10% waste.",D("62.25"),"SQ",D("186.75")),
- ("Roof1 - Rooftop Equipment","3 evaporative coolers, 1 AC unit, kitchen exhaust fan, 3 turbines, 2 skylights, 5 pipes"),
+ ("Roof1 - Rooftop Equipment","3 evaporative coolers, 1 AC unit, kitchen exhaust fan, 2 turbines, 3 skylights (1 octagon dome, 2 flat), 5 pipe vents"),
  ("Evaporative cooler - Detach & reset","Detach and reset to facilitate roof replacement.",D("3"),"EA",D("636.95")),
  ("Central air - condenser unit - Detach & reset","Rooftop AC unit.",D("1"),"EA",D("615.29")),
  ("Crane and operator - 14 ton capacity - 65' extension boom","2.5 hours per rooftop unit, 4 units.",D("10"),"HR",D("128.00")),
@@ -57,14 +57,15 @@ L=[("Roof1 - Flat Roof (SPF)","5,659.00 Surface Area &nbsp;&nbsp; 56.59 Number o
  ("Remove Exhaust fan - large room","Kitchen exhaust fan.",D("1"),"EA",D("21.07")),
  ("Install Exhaust fan - large room","Kitchen exhaust fan.",D("1"),"EA",D("463.39")),
  ("R&amp;R Curb flashing - PVC/TPO","Kitchen exhaust fan curb.",D("12"),"LF",D("19.61")),
- ("R&amp;R Roof vent - turbine type","",D("3"),"EA",D("184.92")),
- ("R&amp;R Flashing - pipe jack","",D("5"),"EA",D("65.81")),
- ("R&amp;R Skylight flashing kit - dome","",D("2"),"EA",D("118.13")),
- ("Roof2 - Shingle Mansard","306.00 LF x 6.00 FT &nbsp;&nbsp; 1,836.00 Surface Area &nbsp;&nbsp; 18.36 Number of Squares &nbsp;&nbsp; 4 corners"),
+ ("R&amp;R Roof vent - turbine type","",D("2"),"EA",D("184.92")),
+ ("R&amp;R Flashing - pipe jack","3 PVC plumbing vents, 1 metal flue vent, 1 small vent pipe.",D("5"),"EA",D("65.81")),
+ ("R&amp;R Skylight flashing kit - dome","2 flat skylights.",D("2"),"EA",D("118.13")),
+ ("R&amp;R Curb flashing - PVC/TPO","Octagon dome skylight curb.",D("24"),"LF",D("19.61")),
+ ("Roof2 - Shingle Mansard","306.00 LF x 6.00 FT &nbsp;&nbsp; 1,836.00 Surface Area &nbsp;&nbsp; 18.36 Number of Squares &nbsp;&nbsp; 4 corners &nbsp;&nbsp; Near-vertical skirt below the roof edge"),
  ("Tear off, haul and dispose of comp. shingles - Laminated","",MS,"SQ",D("61.25")),
- ("Steep Roof Charge, Asphalt Shingle Roof, 10/12-12/12 - Tear Out","",MS,"SQ",D("15.33")),
+ ("Steep Roof Charge, Asphalt Shingle Roof, 10/12-12/12 - Tear Out","Mansard is near vertical - steeper than 12/12.",MS,"SQ",D("15.33")),
  ("Laminated - comp. shingle rfg. - w/out felt","18.36 SQ + 10% waste, rounded to the next 1/3 SQ.",MW,"SQ",D("283.22")),
- ("Steep Roof Charge, Asphalt Shingle Roof, 10/12-12/12 - Replace","",MS,"SQ",D("40.40")),
+ ("Steep Roof Charge, Asphalt Shingle Roof, 10/12-12/12 - Replace","Mansard is near vertical - steeper than 12/12.",MS,"SQ",D("40.40")),
  ("Roofing felt - synthetic underlayment","",MS,"SQ",D("47.48")),
  ("Asphalt starter - universal starter course","Mansard eave.",P,"LF",D("2.16")),
  ("Drip edge","Mansard eave.",P,"LF",D("3.11")),
@@ -113,7 +114,7 @@ sig=Table([[Paragraph("Owner signature: ______________________________<br/><br/>
 sig.setStyle([("VALIGN",(0,0),(-1,-1),"TOP"),("TOPPADDING",(0,0),(-1,-1),10)])
 s.append(KeepTogether([Paragraph("Warranty",hb),W1,Spacer(1,10),sig]))
 PH="/home/user/amr-legal/for_taylor/cactus_cafe/photos/"
-caps=[("1_overview","Roof overview"),("2_equipment","Rooftop units, pipes and vents"),("3_foam_cooler","Exposed foam next to evaporative cooler"),("4_hail_impacts","Hail impact marks in the foam surface"),("5_roof_edge","Roof edge - surface loss"),("6_mansard","Shingle mansard and roof edge metal"),("7_core_depth","Core sample - foam depth measured"),("8_core_foam_layer","Core sample - foam layer"),("9_core_layers","Core sample - foam over existing roof and deck"),("10_core_patched","Core sample location sealed")]
+caps=[("1_overview","Roof overview"),("2_equipment","Rooftop units, pipes and vents"),("3_foam_cooler","Exposed foam next to evaporative cooler"),("4_hail_impacts","Hail impact marks in the foam surface"),("5_roof_edge","Roof edge - surface loss"),("6_mansard","Shingle mansard and roof edge metal"),("7_core_depth","Core sample - foam depth measured"),("8_core_foam_layer","Core sample - foam layer"),("9_core_layers","Core sample - foam over existing roof and deck"),("10_core_patched","Core sample location sealed"),("11_mansard_corner","Shingle mansard corner - near-vertical skirt"),("12_octagon_skylight","Octagon dome skylight, AC unit and evaporative cooler")]
 cells=[]
 for f,c in caps:
     from PIL import Image as PI

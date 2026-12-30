@@ -73,18 +73,30 @@ def tbl(data,widths,hdr=True,bold_last=False):
 out='/home/user/amr-legal/for_taylor/ikard/Ikard_2927_Majestic_Ridge_Remodel_Materials.pdf'
 doc=SimpleDocTemplate(out,pagesize=letter,leftMargin=0.5*inch,rightMargin=0.5*inch,topMargin=0.5*inch,bottomMargin=0.5*inch)
 f=[]
-f.append(p('Remodel Materials - 2927 Majestic Ridge, Las Cruces NM',H))
+f.append(p('Materials and Labor - 2927 Majestic Ridge, Las Cruces NM',H))
 f.append(p('Owner: Paul Ikard / Desert Oasis Leasing. Contractor: A Mountain Roofing LLC. Purchases Sep 19 - Dec 4, 2026, plus additional work and labor. Built from 52 paper receipt photos plus Home Depot, Lowe\'s, Foxworth and L&W emails. Amounts include sales tax where the store charged it.'))
 f.append(Spacer(1,6))
 f.append(p('Summary by category',H2))
 d=[['Category','Amount']]+[[c,m(v)] for c,v in sorted(cats.items(),key=lambda x:-x[1])]+[['TOTAL REMODEL MATERIALS',m(tot_in)]]
 f.append(tbl(d,[4.8*inch,1.4*inch],bold_last=True))
-f.append(p('Additional work and labor (Taylor pricing)',H2))
-d=[['Item','Qty','Amount']]+[[p(a,S),b,m(c)] for a,b,c in W]+[['TOTAL ADDITIONAL WORK','',m(tot_w)]]
-f.append(tbl(d,[4.3*inch,1.4*inch,1.0*inch],bold_last=True))
-f.append(p('Job total',H2))
-d=[['Remodel materials (receipts)',m(tot_in)],['Additional work and labor',m(tot_w)],['TOTAL',m(tot_in+tot_w)]]
-f.append(tbl(d,[4.8*inch,1.4*inch],hdr=False,bold_last=True))
+mat_extra=1596.00+380.00
+lab=1620.00+1440.00
+f.append(p('Materials and labor - no markup',H2))
+d=[['','Amount'],
+ [p('<b>MATERIALS</b>',S),''],
+ [p('Remodel materials from receipts (breakdown above and on following pages)',S),m(tot_in)],
+ [p('Porch roof: Uniflex Silicone 44, 5 gal pails - 4 @ $399.00',S),m(1596.00)],
+ [p('Porch roof: bleed blocker primer - 2 @ $190.00',S),m(380.00)],
+ [p('<b>Total materials</b>',S),m(tot_in+mat_extra)],
+ [p('<b>LABOR</b>',S),''],
+ [p('Porch roof: pressure wash, prep, leveler and Silicone Roofing System - 3 men x 3 days @ $180',S),m(1620.00)],
+ [p('Final clean-out of units - 4 men x 2 days @ $180',S),m(1440.00)],
+ [p('<b>Total labor</b>',S),m(lab)],
+ [p('<b>MATERIAL AND LABOR</b>',S),''],
+ [p('Add 4 exterior water spigots - material and labor, flat',S),m(425.00)],
+ [p('<b>JOB TOTAL</b>',S),m(tot_in+mat_extra+lab+425.00)]]
+t=tbl(d,[5.4*inch,1.2*inch],bold_last=True)
+f.append(t)
 f.append(p('Security screen doors - 8 total',H2))
 d=[['Date','Store','Doors','Total paid'],
  ['10/31','Lowe\'s Las Cruces (PO megestic ridge)','2 - 36x81 almond','$778.00'],

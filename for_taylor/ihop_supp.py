@@ -55,7 +55,7 @@ supp=sub+tx+oh+pr+optx
 s.append(PageBreak())
 s.append(Paragraph("General Contractor Overhead and Profit",h))
 s.append(Paragraph("The project requires a general contractor to schedule and coordinate roofing, HVAC repair, awning replacement, light fixture replacement, drywall and painting at an operating commercial restaurant, including protecting the building interior and keeping the business open during the work. Overhead and profit of 10% and 10% is requested on the Travelers line item total ($69,143.83) and the supplement line items.",n))
-st=[("Supplement line items",sub),("Sales tax on supplement items (8.25%)",tx),("Overhead (10%%) on %s"%m(base),oh),("Profit (10%%) on %s"%m(base),pr),("NM gross receipts tax on overhead and profit (8.25%%)",optx),("Total supplement requested",supp)]
+st=[("Supplement line items",sub),("Sales tax on supplement items (8.25%)",tx),("Overhead (10%%) on %s"%m(base),oh),("Profit (10%%) on %s"%m(base),pr),("NM gross receipts tax on overhead and profit (8.25%)",optx),("Total supplement requested",supp)]
 s.append(Spacer(1,4))
 tt=Table([[Paragraph(("<b>%s</b>" if i==len(st)-1 else "%s")%a,nbr),Paragraph(("<b>%s</b>" if i==len(st)-1 else "%s")%m(b),nbr)] for i,(a,b) in enumerate(st)],colWidths=[W-1.3*inch,1.3*inch])
 tt.setStyle([("LINEABOVE",(0,0),(-1,0),0.8,NAVY),("LINEABOVE",(0,-1),(-1,-1),1.2,NAVY),("BACKGROUND",(0,-1),(-1,-1),LIGHT)])
@@ -64,9 +64,15 @@ rec=[("Travelers RCV (11/17/2026)",trav_rcv),("Supplement requested",supp),("Rev
 rt=Table([[Paragraph(("<b>%s</b>" if i in (2,4) else "%s")%a,nbr),Paragraph(("<b>%s</b>" if i in (2,4) else "%s")%m(b),nbr)] for i,(a,b) in enumerate(rec)],colWidths=[W-1.3*inch,1.3*inch])
 rt.setStyle([("LINEABOVE",(0,0),(-1,0),0.8,NAVY),("BACKGROUND",(0,2),(-1,2),LIGHT),("BACKGROUND",(0,4),(-1,4),LIGHT)])
 s.append(KeepTogether([Paragraph("Claim Recap",h),rt]))
-notes=["<b>Roof safety.</b> Low-slope roof work on a commercial building requires a perimeter warning line or guardrail system for fall protection. It is not in the estimate and will be added.",
+notes=["<b>Entry roof not included.</b> The Travelers Hover measurements total 3,960.15 SF (39.60 SQ) of roof with 11.43 LF of ridge (estimate page 6), and the roof sketch (page 12) shows the entry roof sections Roof2 and Roof5 at the front of the building. The estimate prices only the Flat Roof (3,452.90 SF) and Lower Roof (214.92 SF). The remaining 292.33 SF of entry roof has no line items and will be added to match its existing material, with its flashings.",
+"<b>Kitchen exhaust fan.</b> The restaurant kitchen exhaust fan on the roof must be detached and reset to replace the membrane and curb flashing beneath it, and the membrane around it needs grease protection so kitchen grease does not damage the new membrane. Neither is in the estimate and both will be added.",
+"<b>Lower roof flashings.</b> The lower roof (line 9) is priced for membrane only, with no wall flashing where it meets the main building and no edge metal at its open edges. These will be added by measurement.",
+"<b>Gas lines and conduit.</b> Rooftop gas lines and electrical conduit must be lifted, supported and re-set on new supports above the new membrane. Not in the estimate; will be added by count.",
+"<b>Material hoisting.</b> Membrane, cover board and tear-off debris must be lifted to and lowered from the roof of a commercial building. A crane or hoist is not in the estimate and will be added.",
+"<b>Final cleaning.</b> Construction cleaning of the restaurant interior after the work, so the business can operate, is not in the estimate and will be added.",
+"<b>Roof safety.</b> Low-slope roof work on a commercial building requires a perimeter warning line or guardrail system for fall protection. It is not in the estimate and will be added.",
 "<b>Existing cover board.</b> If a cover board is found under the existing membrane at tear-off, its removal will be added by measured area.",
-"<b>Membrane thickness.</b> The estimate prices 45 mil. If the existing membrane is 60 mil, lines 2 and 9 should be priced at 60 mil to replace like kind and quality.",
+"<b>Membrane thickness and attachment.</b> The estimate prices a 45 mil perimeter adhered system. If the existing membrane is 60 mil, or fully adhered or mechanically attached, lines 2 and 9 should be priced to match the existing system in like kind and quality.",
 "<b>Parapet coping.</b> The parapet wall flashing (lines 6 and 7, 213.92 LF) cannot be installed without removing and resetting the metal coping or cap on top of the parapet walls. That detach and reset is not in the estimate and will be added once measured.",
 "<b>Rooftop HVAC units.</b> The estimate has 157 LF of curb flashing but no detach and reset of the rooftop units. If the units are not being replaced under HVAC line 21, they must be lifted to replace the membrane under them, and a detach and reset with crane time will be added.",
 "<b>Roof drainage.</b> The estimate has no scuppers or roof drains. Any scuppers or drains in the parapet walls must be replaced and flashed into the new membrane, and will be added by count at $252.50 each (Nov 2026 New Mexico carrier pricing for a 3\" scupper)."]

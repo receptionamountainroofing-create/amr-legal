@@ -1,5 +1,5 @@
 from reportlab.lib.pagesizes import letter
-from reportlab.platypus import KeepTogether, SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+from reportlab.platypus import PageBreak, KeepTogether, SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib import colors
 from reportlab.lib.units import inch
@@ -32,24 +32,35 @@ info.setStyle(TableStyle([('GRID',(0,0),(-1,-1),0.4,colors.grey),('VALIGN',(0,0)
 s.append(info)
 s.append(Paragraph('SCOPE OF REPAIR',H))
 s.append(Paragraph('The Travelers estimate dated 9/24/2026 provides for removal and replacement of the flat roof (20.83 SQ). With the insured\'s approval, the flat roof was instead restored with a fully adhered Silicone Roofing System over the existing roof, after pressure washing, defect repair and sealing of every penetration. The parapet caps were restored the full length and the exterior stucco cracks were repaired. All work below is complete.',B))
-s.append(Paragraph('COMPLETED WORK',H))
-rows=[[Paragraph('<b>#</b>',B),Paragraph('<b>Description</b>',B),Paragraph('<b>Qty</b>',B),Paragraph('<b>Unit Price</b>',B),Paragraph('<b>Total</b>',B)]]
-for k,(d,q,u,t) in enumerate(items):rows.append([str(k+1),Paragraph(d,B),q,u,m(t)])
-rows+=[['','Line Item Total','','',m(sub)],['','NM Gross Receipts Tax (8.39%)','','',m(tax)],['','TOTAL INVOICE','','',m(tot)]]
-n=len(items)
-t=Table(rows,colWidths=[0.3*inch,4.6*inch,0.85*inch,0.85*inch,0.9*inch])
-t.setStyle(TableStyle([('GRID',(0,0),(-1,n),0.4,colors.grey),('BACKGROUND',(0,0),(-1,0),LB),('VALIGN',(0,0),(-1,-1),'TOP'),('ALIGN',(2,0),(-1,-1),'RIGHT'),('FONTSIZE',(0,0),(-1,-1),8.8),('ALIGN',(1,n+1),(1,-1),'RIGHT'),('FONTNAME',(0,-1),(-1,-1),'Helvetica-Bold'),('LINEABOVE',(0,-1),(-1,-1),0.8,NAVY)]))
-s.append(t)
-s.append(Paragraph('CLAIM PAYMENT SUMMARY',H))
+s.append(Paragraph('COMPLETED WORK - PART A: CLAIM JGA8317 (TRAVELERS)',H))
+def table(its,start,label):
+    rows=[[Paragraph('<b>#</b>',B),Paragraph('<b>Description</b>',B),Paragraph('<b>Qty</b>',B),Paragraph('<b>Unit Price</b>',B),Paragraph('<b>Total</b>',B)]]
+    for k,(d,q,u,v) in enumerate(its):rows.append([str(start+k),Paragraph(d,B),q,u,m(v)])
+    st=round(sum(i[3] for i in its),2);tx=round(st*0.0839,2)
+    rows+=[['','Subtotal','','',m(st)],['','NM Gross Receipts Tax (8.39%)','','',m(tx)],['',label,'','',m(round(st+tx,2))]]
+    n=len(its);tb=Table(rows,colWidths=[0.3*inch,4.6*inch,0.85*inch,0.85*inch,0.9*inch])
+    tb.setStyle(TableStyle([('GRID',(0,0),(-1,n),0.4,colors.grey),('BACKGROUND',(0,0),(-1,0),LB),('VALIGN',(0,0),(-1,-1),'TOP'),('ALIGN',(2,0),(-1,-1),'RIGHT'),('FONTSIZE',(0,0),(-1,-1),8.8),('ALIGN',(1,n+1),(1,-1),'RIGHT'),('FONTNAME',(0,-1),(-1,-1),'Helvetica-Bold'),('LINEABOVE',(0,-1),(-1,-1),0.8,NAVY)]))
+    return tb,round(st+tx,2)
+ta,A=table(items,1,'TOTAL - PART A (CLAIM WORK)')
+s.append(ta)
+s.append(Paragraph('PART B: NOT PART OF CLAIM - REQUESTED AND PAID BY HOMEOWNER',H))
+tile=[('Front decorative tile - detach and reset existing tile (10.00 SQ + 10% waste) with new underlayment, battens, drip edge, bird stop and ridge mortar','11.00 SQ','$725.00',7975.00)]
+tb,Bt=table(tile,6,'TOTAL - PART B (HOMEOWNER)')
+s.append(tb)
+s.append(Spacer(1,4))
+gt=Table([['TOTAL JOB (PART A + PART B)',m(round(A+Bt,2))]],colWidths=[6.6*inch,0.9*inch])
+gt.setStyle(TableStyle([('FONTNAME',(0,0),(-1,-1),'Helvetica-Bold'),('FONTSIZE',(0,0),(-1,-1),9),('ALIGN',(0,0),(-1,-1),'RIGHT'),('BACKGROUND',(0,0),(-1,-1),LB)]))
+s.append(gt)
+s.append(Paragraph('Part B is not submitted to Travelers for payment and is not part of the depreciation request. It is shown so the full scope performed at the property is documented.',B))
+s.append(PageBreak());s.append(Paragraph('CLAIM PAYMENT SUMMARY',H))
 ps=[['Travelers Replacement Cost Value (9/24/2026)','$26,496.46'],['Less Deductible','($2,500.00)'],['Net Claim (Actual Cash Value less deductible)','$19,131.19'],['Recoverable Depreciation withheld','$4,865.27'],['Payments received by A Mountain Roofing LLC to date','$0.00']]
 pt=Table(ps,colWidths=[5.6*inch,1.9*inch])
 pt.setStyle(TableStyle([('GRID',(0,0),(-1,-1),0.4,colors.grey),('ALIGN',(1,0),(1,-1),'RIGHT'),('FONTSIZE',(0,0),(-1,-1),8.8),('BACKGROUND',(0,3),(-1,3),LB),('FONTNAME',(0,3),(-1,3),'Helvetica-Bold')]))
 s.append(pt);s.append(Spacer(1,4))
 s.append(Paragraph('<b>Request:</b> The repairs are complete. Please release the recoverable depreciation of <b>$4,865.27</b> on Claim JGA8317, payable to the insured and A Mountain Roofing LLC.',B))
 s.append(Paragraph('NOTES',H))
-for x in ['Work not part of this claim (front decorative tile reset) was requested by the insured and is billed to the insured separately. It is not included in this invoice.',
-'Interior items in the Travelers estimate (TV Room) were not performed by A Mountain Roofing LLC and are not included in this invoice.',
-'Warranty: Silicone Roofing System - 8-Year Workmanship; parapet cap restoration - 3-Year Workmanship.',
+for x in ['Interior items in the Travelers estimate (TV Room) were not performed by A Mountain Roofing LLC and are not included in this invoice.',
+'Warranty: Silicone Roofing System - 8-Year Workmanship; parapet cap restoration - 3-Year Workmanship; decorative tile reset - 7-Year Workmanship.',
 'Completion photos are available on request.']:
     s.append(Paragraph('&bull; '+x,B))
 cert=[Paragraph('CERTIFICATE OF COMPLETION',H)]
@@ -58,4 +69,4 @@ sg=Table([['______________________________','__________________________','______
 sg.setStyle(TableStyle([('FONTSIZE',(0,0),(-1,-1),8),('TOPPADDING',(0,3),(-1,3),14)]));cert+=[sg,Spacer(1,6),Paragraph('Authorized by: A Mountain Roofing LLC, Taylor Gibbs, Owner',B)];s.append(KeepTogether(cert))
 doc=SimpleDocTemplate(OUT,pagesize=letter,leftMargin=0.5*inch,rightMargin=0.5*inch,topMargin=0.45*inch,bottomMargin=0.6*inch)
 doc.build(s,onFirstPage=foot,onLaterPages=foot)
-print(OUT,sub,tax,tot)
+print(OUT,A,Bt,A+Bt)

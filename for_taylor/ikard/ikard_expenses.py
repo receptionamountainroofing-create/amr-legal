@@ -126,6 +126,32 @@ d=[['Date','Store','Doors','Total paid'],
  ['','','8 security doors','$3,304.55']]
 f.append(tbl(d,[0.6*inch,2.6*inch,2.2*inch,1.0*inch],bold_last=True))
 f.append(p('Also 10/31 Lowe\'s El Paso Rojas: 32in Sunburst RH exterior door $355.06. Plus 10 packs of 4in one-way security screws $160.70 (HD 11/2).',S))
+
+f.append(PageBreak())
+f.append(p('What is missing - foreman receipts vs receipts on file',H2))
+d=[['','Amount'],
+ [p('Foreman receipts he paid (his notes: 9 entries, written total)',S),m(13984)],
+ [p('Receipts Taylor paid (foreman notes)',S),m(2588)],
+ [p('<b>Foreman receipt total</b>',S),m(16572)],
+ [p("Receipts on file - paper receipts, remodel items, not counting Taylor's Lowe's El Paso doors",S),m(8597.29-2105.46-355.06)],
+ [p('<b>Not on file - foreman receipts never received</b>',S),m(16572-(8597.29-2105.46-355.06))]]
+f.append(tbl(d,[5.0*inch,1.4*inch],bold_last=True))
+f.append(Spacer(1,6))
+f.append(p('Items the foreman billed labor for that have little or no receipt on file: toilets (his notes: first toilets $650), sinks, vanities (one $99.94 on file), cabinet refacing material, faucets (one on file), stone wall mortar ($155 on file), stucco wall material ($108 on file). The foreman notes say the Foxworth interior doors, the Lowe\'s Rojas door and the neighbors\' doors are not in his receipt total.',S))
+f.append(Spacer(1,6))
+d=[['If the foreman receipt total is used','Amount'],
+ [p('Foreman receipt total',S),m(16572)],
+ [p('Foxworth interior doors, units A and B (Taylor)',S),m(2649.43)],
+ [p("Lowe's security screen doors - 8 (Taylor)",S),m(3304.55)],
+ [p("Lowe's El Paso (Rojas) Sunburst 32 in door (Taylor)",S),m(355.06)],
+ [p('Porch roof - silicone, primer, sealant, fabric',S),m(1976+236.28)],
+ [p('<b>Materials</b>',S),m(16572+2649.43+3304.55+355.06+1976+236.28)],
+ [p('Labor (unchanged)',S),m(lab+fl_total)],
+ [p('Water spigots',S),m(425)],
+ [p('<b>Job total - remodel</b>',S),m(16572+2649.43+3304.55+355.06+1976+236.28+lab+fl_total+425)],
+ [p('Unpaid 9/14 stucco invoice',S),m(14297.25)],
+ [p('<b>Total owed by Paul</b>',S),m(16572+2649.43+3304.55+355.06+1976+236.28+lab+fl_total+425+14297.25)]]
+f.append(tbl(d,[5.0*inch,1.4*inch],bold_last=True))
 f.append(PageBreak()); f.append(p('Every remodel line item',H2))
 d=[['Date','Store','Item','Category','Amount']]
 for dt,ven,it,amt,c,rid in rows:

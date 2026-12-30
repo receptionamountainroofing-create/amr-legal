@@ -58,7 +58,7 @@ ps=[['Travelers Replacement Cost Value (9/24/2026)','$26,496.46'],['Less Deducti
 pt=Table(ps,colWidths=[5.6*inch,1.9*inch])
 pt.setStyle(TableStyle([('GRID',(0,0),(-1,-1),0.4,colors.grey),('ALIGN',(1,0),(1,-1),'RIGHT'),('FONTSIZE',(0,0),(-1,-1),8.8),('BACKGROUND',(0,3),(-1,3),LB),('FONTNAME',(0,3),(-1,3),'Helvetica-Bold')]))
 s.append(pt);s.append(Spacer(1,4))
-s.append(Paragraph('<b>Request:</b> The repairs are complete. Please release the recoverable depreciation of <b>$4,865.27</b> on Claim JGA8317, payable to the insured and A Mountain Roofing LLC.',B))
+s.append(Paragraph('<b>Request:</b> The repairs are complete. Please release the recoverable depreciation of <b>$4,865.27</b> on Claim JGA8317.',B))
 s.append(Paragraph('NOTES',H))
 for x in ['Interior items in the Travelers estimate (TV Room) were not performed by A Mountain Roofing LLC and are not included in this invoice.',
 'Warranty: Silicone Roofing System - 20-Year Manufacturer Warranty and 8-Year Workmanship; parapet cap restoration - 3-Year Workmanship; decorative tile reset - 7-Year Workmanship.',

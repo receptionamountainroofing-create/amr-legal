@@ -19,9 +19,17 @@ def tbl(rows,w,bold_last=False):
     t.setStyle(TableStyle(st)); return t
 el+=[Paragraph("1. Panels",H)]
 el+=[tbl([["Panel","Roof faces","Measured","ORDER (+10%)"],
-["Ribbed 29 ga, up to 1\" rib","F2, F3, F4, F5 (main house + right wing)","2,423 SF","2,665 SF"],
-["Corrugated 29 ga galvanized","F1, F6, F7 (3 small sections)","577 SF","635 SF"],
+["Ribbed 29 ga, up to 1\" rib","F2-F5 (main + right wing)","2,423 SF","2,665 SF"],
+["Corrugated 29 ga galvanized","F1, F6, F7 (small sections)","577 SF","635 SF"],
 ["TOTAL","","3,000 SF (30 SQ)","3,300 SF (33 SQ)"]],[1.95*inch,2.55*inch,1.25*inch,1.25*inch])]
+el+=[Paragraph("Panel Cut List (estimated - field verify lengths before ordering)",H)]
+el+=[tbl([["Face","Panel","Length","Covers","Panels","Order"],
+["F2+F3 main house","Ribbed, 36\" coverage","14'4\"","53' each side","18 per side","36 @ 14'6\""],
+["F4+F5 right wing","Ribbed, 36\" coverage","13'","35' each side","12 per side","24 @ 13'"],
+["F1 front","Corrugated, 24\" coverage","~10'6\"","28'5\"","15","15 @ 10'6\""],
+["F6 right front","Corrugated, 24\" coverage","~12'","16'6\"","9","9 @ 12'"],
+["F7 back","Corrugated, 24\" coverage","~7'","11'9\"","6","6 @ 7'"]],[1.35*inch,1.75*inch,0.75*inch,1.05*inch,0.95*inch,1.15*inch])]
+el+=[Paragraph("Lengths come from the State Farm sketch and areas (they add up to State Farm's 2,423 SF ribbed and 577 SF corrugated). Add 1-2 spare panels of each length. Confirm coverage width with the supplier.",S)]
 el+=[Paragraph("2. Trim and Accessories",H)]
 el+=[tbl([["Item","Measured","ORDER","Notes"],
 ["Ridge cap (metal)","87 LF","96 LF","Main ridge 53' + right wing ridge 34'3\""],

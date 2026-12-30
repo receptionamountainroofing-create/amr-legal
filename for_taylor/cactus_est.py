@@ -19,51 +19,80 @@ doc=SimpleDocTemplate(OUT,pagesize=letter,leftMargin=0.6*inch,rightMargin=0.6*in
 s=[]
 hdr=Table([[Paragraph("A Mountain Roofing LLC",t1),Paragraph("<b>ESTIMATE</b>",ParagraphStyle("r",parent=t1,fontSize=14,alignment=2))],
  [Paragraph("NM Contractor License #419991 | Licensed - Bonded - Insured<br/>7690 Eagle Vista St, Las Cruces, NM 88012<br/>(575) 640-0794 | reception.amountainroofing@gmail.com",n),
-  Paragraph("<b>EST-2026-CACTUS-001</b><br/>Date: December 29, 2026<br/>Valid 30 days",nr)]],colWidths=[W*0.6,W*0.4])
+  Paragraph("<b>EST-2026-CACTUS-001</b><br/>Date: December 30, 2026<br/>Valid 30 days",nr)]],colWidths=[W*0.6,W*0.4])
 hdr.setStyle([("VALIGN",(0,0),(-1,-1),"TOP"),("LINEBELOW",(0,1),(-1,1),1.4,NAVY),("BOTTOMPADDING",(0,1),(-1,1),6)])
 s+=[hdr,Spacer(1,8)]
 info=Table([[Paragraph("<font color='#1F3A5F'><b>Owner</b></font><br/>Saguaro Unlimited LLC<br/>Attn: Marco Molina<br/>218 W Cedar St<br/>Deming, NM 88030",n),
- Paragraph("<font color='#1F3A5F'><b>Property</b></font><br/>Cactus Cafe (restaurant)<br/>218 W Cedar St, Deming, NM 88030<br/>Flat commercial roof - 5,659 SF (56.59 SQ), 306 LF perimeter<br/>Shingle mansard strip around the full building perimeter<br/>Insurance carrier / claim #: ____________________",n)]],colWidths=[W*0.42,W*0.58])
+ Paragraph("<font color='#1F3A5F'><b>Property</b></font><br/>Cactus Cafe (restaurant)<br/>218 W Cedar St, Deming, NM 88030<br/>Flat commercial roof - 5,659 SF (56.59 SQ), 306 LF perimeter<br/>Shingle mansard - 6 ft around the full perimeter (1,836 SF)<br/>Rooftop: 3 evaporative coolers, 1 AC unit, kitchen exhaust fan, 3 turbines, 2 skylights<br/>Insurance carrier / claim #: ____________________",n)]],colWidths=[W*0.42,W*0.58])
 info.setStyle([("BACKGROUND",(0,0),(-1,-1),LIGHT),("VALIGN",(0,0),(-1,-1),"TOP"),("TOPPADDING",(0,0),(-1,-1),6),("BOTTOMPADDING",(0,0),(-1,-1),6)])
-s+=[info,Paragraph("SCOPE OF WORK - SCARIFY, SILICONE ROOFING SYSTEM AND SHINGLE MANSARD",hb)]
-steps=["<b>Clean and prep:</b> sweep, blow off and pressure wash the entire roof surface, roof edges, drains and around all rooftop equipment; full dry time before application.",
-"<b>Scarify:</b> scarify the entire foam roof surface to remove the hail-damaged and weathered top layer down to sound foam; all grindings swept, vacuumed and hauled off before the roof system goes on.",
-"<b>Roof repairs and penetrations:</b> repair damaged areas found during prep; flash and seal every rooftop unit curb, the kitchen exhaust hood, pipes, vents and drains with Uniflex One Flash and embedded polyester reinforcing mesh.",
-"<b>Silicone Roofing System:</b> Uniflex Silicone 44 applied over the entire roof to the manufacturer-required thickness for one continuous, seamless, waterproof roof that holds up to UV, hail and standing water.",
-"<b>Shingle mansard:</b> tear off the hail-damaged shingles on the mansard strip around the full building perimeter; install new felt, starter row, drip edge and new shingles, tied in under the roof edge metal.",
-"<b>Restaurant operations:</b> work scheduled to keep the restaurant open; rooftop equipment protected during cleaning and application.",
-"<b>Clean-up:</b> all debris hauled off; final walk-through with owner."]
+s+=[info,Paragraph("SCOPE OF WORK - HAIL DAMAGE: FOAM ROOF, ROOFTOP EQUIPMENT AND SHINGLE MANSARD",hb)]
+steps=["<b>Clean and prep:</b> pressure wash the entire roof, roof edges and around all rooftop equipment; full dry time before work.",
+"<b>Scarify:</b> scarify the entire hail-damaged foam roof down to sound foam, including by hand around every rooftop unit, curb, pipe, conduit, gas line and skylight; all grindings vacuumed and hauled off.",
+"<b>Re-foam:</b> new sprayed polyurethane foam over the full scarified roof to restore thickness and drainage.",
+"<b>Silicone Roofing System:</b> primer and Uniflex Silicone 44 over the entire roof to manufacturer-required thickness for one continuous, seamless, waterproof roof.",
+"<b>Rooftop equipment:</b> detach and reset the 3 evaporative coolers and the AC unit with a crane; reset condensate lines; flash every unit curb and every stand leg with new pitch pans.",
+"<b>Kitchen exhaust fan:</b> detach and reset the kitchen exhaust fan; flash the curb; remove grease-damaged roof around it.",
+"<b>Vents, pipes and skylights:</b> replace the turbine vents and pipe flashings; new skylight flashing.",
+"<b>Shingle mansard:</b> tear off the hail-damaged shingles on the 6 ft mansard around the full building perimeter; new synthetic underlayment, starter, drip edge, laminated shingles and new metal flashing where the mansard meets the roof.",
+"<b>Permit, supervision and clean-up:</b> City of Deming roofing permit; on-site supervision; work scheduled to keep the restaurant open; all debris hauled off; final walk-through with owner."]
 for i,x in enumerate(steps,1): s.append(Paragraph("%d. %s"%(i,x),n))
-SCARIFY=None  # $/SF - Taylor's price needed
-L=[("Clean and pressure wash roof surface","5,659","SF",D("0.40"),D("5659")),
-   ("Scarify foam roof surface - remove hail-damaged and weathered foam to sound foam, haul off grindings","5,659","SF",SCARIFY,D("5659")),
-   ("Roof repairs and penetration flashing - rooftop unit curbs, kitchen exhaust hood, pipes, vents and drains (One Flash with embedded mesh)","1","LS",D("1250.48"),D("1")),
-   ("Silicone Roofing System - Uniflex Silicone 44, complete","56.59","SQ",D("475.00"),D("56.59")),
-   ("Mansard - tear off shingles","12.24","SQ",D("47.00"),D("12.24")),
-   ("Mansard - shingles, supply (includes 10% waste)","13.46","SQ",D("124.88"),D("13.46")),
-   ("Mansard - shingles, install","12.24","SQ",D("118.28"),D("12.24")),
-   ("Mansard - felt underlayment, 15 lb","12.24","SQ",D("30.76"),D("12.24")),
-   ("Mansard - starter row","306","LF",D("1.82"),D("306")),
-   ("Mansard - drip edge, aluminum","306","LF",D("2.67"),D("306"))]
+F=D("5659"); MS=D("18.36"); MW=D("20.20"); P=D("306")
+L=[("ROOF",),
+ ("Clean with pressure/chemical spray","5,659","SF",D("0.40"),F),
+ ("Scarify sprayed polyurethane foam roofing (SPF)","5,659","SF",D("1.17"),F),
+ ("Roofer - labor to scarify around roof penetrations, HVAC, electrical and gas conduit","6","HR",D("135.74"),D("6")),
+ ("Roofer - labor to scarify around skylights","2.5","HR",D("135.74"),D("2.5")),
+ ("Re-coat with sprayed polyurethane foam roofing (SPF)","5,659","SF",D("6.30"),F),
+ ("Silicone Roofing System - primer","5,659","SF",D("0.75"),F),
+ ("Silicone Roofing System - Uniflex Silicone 44, full system","5,659","SF",D("5.88"),F),
+ ("ROOFTOP EQUIPMENT",),
+ ("Evaporative cooler - detach and reset","3","EA",D("636.95"),D("3")),
+ ("Rooftop AC unit - detach and reset","1","EA",D("615.29"),D("1")),
+ ("Crane and operator - 14 ton, 65' boom (2.5 hours per unit, 4 units)","10","HR",D("128.00"),D("10")),
+ ("R&amp;R condensate drain line","4","EA",D("76.51"),D("4")),
+ ("Curb flashing - rooftop units","64","LF",D("20.13"),D("64")),
+ ("Pitch pan - equipment stand legs","16","EA",D("136.58"),D("16")),
+ ("Kitchen exhaust fan - remove","1","EA",D("21.07"),D("1")),
+ ("Kitchen exhaust fan - install (detach and reset)","1","EA",D("463.39"),D("1")),
+ ("Curb flashing - kitchen exhaust fan","12","LF",D("20.13"),D("12")),
+ ("R&amp;R roof vent - turbine type","3","EA",D("184.95"),D("3")),
+ ("R&amp;R flashing - pipe jack","5","EA",D("65.82"),D("5")),
+ ("R&amp;R skylight flashing kit","2","EA",D("118.13"),D("2")),
+ ("SHINGLE MANSARD (306 LF x 6 FT)",),
+ ("Tear off, haul and dispose of comp. shingles - laminated","18.36","SQ",D("61.25"),MS),
+ ("Steep roof charge - tear out (mansard)","18.36","SQ",D("15.33"),MS),
+ ("Laminated comp. shingle roofing - w/out felt (includes waste)","20.20","SQ",D("283.22"),MW),
+ ("Steep roof charge - replace (mansard)","18.36","SQ",D("40.40"),MS),
+ ("Roofing felt - synthetic underlayment","18.36","SQ",D("47.48"),MS),
+ ("Asphalt starter - universal starter course","306","LF",D("2.16"),P),
+ ("Drip edge","306","LF",D("3.11"),P),
+ ("R&amp;R counterflashing - apron flashing at roof-to-mansard transition","306","LF",D("11.49"),P),
+ ("GENERAL",),
+ ("Dumpster load - approx. 30 yards, 5-7 tons","2","EA",D("871.00"),D("2")),
+ ("Roofing permit","1","EA",D("200.00"),D("1")),
+ ("Supervision / project management","12","HR",D("72.06"),D("12"))]
 rows=[[Paragraph(x,nb if i==0 else nbr) for i,x in enumerate(["Description","Qty","Unit","Unit Price","Amount"])]]
 sub=D(0)
-for d,q,u,p,qq in L:
-    if p is None:
-        rows.append([Paragraph(d,n),Paragraph(q,nr),Paragraph(u,nr),Paragraph("TBD",nr),Paragraph("TBD",nr)]); continue
+secs=[]
+for it in L:
+    if len(it)==1:
+        secs.append(len(rows)); rows.append([Paragraph("<b>%s</b>"%it[0],n),"","","",""]); continue
+    d,q,u,p,qq=it
     a=r2(p*qq); sub+=a
     rows.append([Paragraph(d,n),Paragraph(q,nr),Paragraph(u,nr),Paragraph(m(p),nr),Paragraph(m(a),nr)])
-tax=r2(sub*TAX); tot=sub+tax
+oh=r2(sub*D("0.10")); pr=r2(sub*D("0.10")); tax=r2((sub+oh+pr)*TAX); tot=sub+oh+pr+tax
 k0=len(rows)
-rows+=[[Paragraph("Subtotal",nr),"","","",Paragraph(m(sub),nr)],[Paragraph("NM GRT - Deming (8.25%)",nr),"","","",Paragraph(m(tax),nr)],[Paragraph("<b>Total</b>",nbr),"","","",Paragraph("<b>%s</b>"%m(tot),nbr)]]
-t=Table(rows,colWidths=[W-3.3*inch,0.6*inch,0.5*inch,1.0*inch,1.2*inch])
-sty=[("BACKGROUND",(0,0),(-1,0),LIGHT),("LINEBELOW",(0,0),(-1,0),0.6,NAVY),("VALIGN",(0,0),(-1,-1),"TOP"),("LINEBELOW",(0,1),(-1,k0-1),0.25,colors.HexColor("#DDDDDD")),("LINEABOVE",(0,k0),(-1,k0),0.8,NAVY),("LINEABOVE",(0,k0+2),(-1,k0+2),1.2,NAVY),("BACKGROUND",(0,k0+2),(-1,k0+2),LIGHT)]
+rows+=[[Paragraph("Subtotal",nr),"","","",Paragraph(m(sub),nr)],[Paragraph("Overhead (10%)",nr),"","","",Paragraph(m(oh),nr)],[Paragraph("Profit (10%)",nr),"","","",Paragraph(m(pr),nr)],[Paragraph("NM GRT - Deming (8.25%)",nr),"","","",Paragraph(m(tax),nr)],[Paragraph("<b>Total</b>",nbr),"","","",Paragraph("<b>%s</b>"%m(tot),nbr)]]
+t=Table(rows,repeatRows=1,colWidths=[W-3.3*inch,0.6*inch,0.5*inch,1.0*inch,1.2*inch])
+sty=[("BACKGROUND",(0,0),(-1,0),LIGHT),("LINEBELOW",(0,0),(-1,0),0.6,NAVY),("VALIGN",(0,0),(-1,-1),"TOP"),("LINEBELOW",(0,1),(-1,k0-1),0.25,colors.HexColor("#DDDDDD")),("LINEABOVE",(0,k0),(-1,k0),0.8,NAVY),("LINEABOVE",(0,k0+4),(-1,k0+4),1.2,NAVY),("BACKGROUND",(0,k0+4),(-1,k0+4),LIGHT)]
+for i in secs: sty+=[("SPAN",(0,i),(-1,i)),("BACKGROUND",(0,i),(-1,i),colors.HexColor("#F6F8FA"))]
 for i in range(k0,len(rows)): sty.append(("SPAN",(0,i),(3,i)))
-t.setStyle(sty); s+=[Spacer(1,8),KeepTogether([Paragraph("ESTIMATE",hb),t])]
+t.setStyle(sty); s+=[Spacer(1,8),Paragraph("ESTIMATE",hb),t]
 
-mt=Table([[Paragraph("<b>Silicone roof system</b>",n),Paragraph("Uniflex Silicone 44",n)],[Paragraph("<b>Detail sealant</b>",n),Paragraph("Uniflex One Flash",n)],[Paragraph("<b>Mansard</b>",n),Paragraph("Asphalt shingles, 15 lb felt, starter row, aluminum drip edge",n)],[Paragraph("<b>Reinforcement</b>",n),Paragraph("Polyester reinforcing mesh at all penetrations, curbs and transitions",n)]],colWidths=[W*0.3,W*0.7])
+mt=Table([[Paragraph("<b>Foam</b>",n),Paragraph("Sprayed polyurethane foam roofing (SPF)",n)],[Paragraph("<b>Silicone roof system</b>",n),Paragraph("Uniflex Silicone 44",n)],[Paragraph("<b>Detail sealant</b>",n),Paragraph("Uniflex One Flash",n)],[Paragraph("<b>Mansard</b>",n),Paragraph("Laminated asphalt shingles, synthetic underlayment, starter, drip edge, apron flashing",n)],[Paragraph("<b>Reinforcement</b>",n),Paragraph("Polyester reinforcing mesh at all penetrations, curbs and transitions",n)]],colWidths=[W*0.3,W*0.7])
 mt.setStyle([("LINEBELOW",(0,0),(-1,-1),0.25,colors.HexColor("#DDDDDD"))]); s.append(KeepTogether([Paragraph("Materials",hb),mt]))
-s.append(Paragraph("Warranty",hb)); s.append(Paragraph("<b>8-Year Workmanship Warranty</b> from A Mountain Roofing LLC on the Silicone Roofing System from the completion date. The Uniflex manufacturer warranty applies separately under its own terms.<br/><b>7-Year Workmanship Warranty</b> on the shingle mansard from the completion date.",n))
+W1=Paragraph("<b>8-Year Workmanship Warranty</b> from A Mountain Roofing LLC on the Silicone Roofing System from the completion date. The Uniflex manufacturer warranty applies separately under its own terms.<br/><b>7-Year Workmanship Warranty</b> on the shingle mansard from the completion date.",n)
 sig=Table([[Paragraph("Owner signature: ______________________________<br/><br/>Printed name: Marco Molina, Saguaro Unlimited LLC<br/><br/>Date: ______________",n),Paragraph("Authorized by: A Mountain Roofing LLC, Taylor Gibbs, Owner<br/><br/>Signature: ______________________________<br/><br/>Date: ______________",n)]],colWidths=[W*0.5,W*0.5])
 sig.setStyle([("VALIGN",(0,0),(-1,-1),"TOP"),("TOPPADDING",(0,0),(-1,-1),10)])
-s.append(KeepTogether([Spacer(1,10),sig]))
+s.append(KeepTogether([Paragraph("Warranty",hb),W1,Spacer(1,10),sig]))
 doc.build(s,onFirstPage=footer,onLaterPages=footer); print(sub,tax,tot)

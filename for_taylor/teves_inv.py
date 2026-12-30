@@ -62,34 +62,12 @@ s.append(Paragraph('<b>Request:</b> The repairs are complete. Please release the
 s.append(Paragraph('NOTES',H))
 for x in ['Interior items in the Travelers estimate (TV Room) were not performed by A Mountain Roofing LLC and are not included in this invoice.',
 'Warranty: Silicone Roofing System - 8-Year Workmanship; parapet cap restoration - 3-Year Workmanship; decorative tile reset - 7-Year Workmanship.',
-'Completion photos are attached (pages 3-4).']:
+'Completion photos: see the attached Completion Photo Report.']:
     s.append(Paragraph('&bull; '+x,B))
 cert=[Paragraph('CERTIFICATE OF COMPLETION',H)]
 cert.append(Paragraph('The undersigned certify that the work described above at 2662 Prado Del Sol Ave, Las Cruces, NM 88011 has been completed.',B));cert.append(Spacer(1,22))
 sg=Table([['______________________________','__________________________','______________'],['Homeowner Signature','Printed Name','Date'],['','',''],['______________________________','__________________________','______________'],['Contractor Signature','Taylor Gibbs, Owner','Date']],colWidths=[2.9*inch,2.6*inch,2*inch])
 sg.setStyle(TableStyle([('FONTSIZE',(0,0),(-1,-1),8),('TOPPADDING',(0,3),(-1,3),14)]));cert+=[sg,Spacer(1,6),Paragraph('Authorized by: A Mountain Roofing LLC, Taylor Gibbs, Owner',B)];s.append(KeepTogether(cert))
-P=D+'/photos/'
-C=ParagraphStyle('c',fontName='Helvetica',fontSize=7.6,leading=9.2,alignment=1)
-def grid(items,cols,mw,mh):
-    cells=[]
-    for f,c in items:
-        w,h=PI.open(P+f).size;r=min(mw/w,mh/h)
-        cells.append([Image(P+f,w*r,h*r),Paragraph(c,C)])
-    g=[cells[i:i+cols] for i in range(0,len(cells),cols)]
-    g[-1]+=['']*(cols-len(g[-1]))
-    tb=Table(g,colWidths=[7.5*inch/cols]*cols)
-    tb.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('ALIGN',(0,0),(-1,-1),'CENTER'),('BOTTOMPADDING',(0,0),(-1,-1),8)]))
-    return tb
-s.append(PageBreak());s.append(Paragraph('COMPLETION PHOTOS - PART A: CLAIM WORK',H))
-s.append(grid([('a1.jpg','Overhead view - Silicone Roofing System complete on all flat roof sections, parapet caps restored'),
-('a2.jpg','Aerial view - completed flat roof, parapet caps and penetrations')],2,3.6*inch,2.7*inch))
-s.append(grid([('a3.jpg','Crew completing parapet cap restoration and penetration detail'),
-('a4.jpg','Parapet cap restored - silicone carried up into the cap transition'),
-('a5.jpg','Parapet cap restored full length - silicone on roof side')],3,2.4*inch,3.3*inch))
-s.append(PageBreak());s.append(Paragraph('COMPLETION PHOTOS - PART B: FRONT TILE (HOMEOWNER - NOT PART OF CLAIM)',H))
-s.append(grid([('b1.jpg','Tile detached - roof deck exposed'),
-('b2.jpg','New underlayment installed'),
-('b3.jpg','New underlayment and flashing at skylight before tile reset')],3,2.4*inch,3.6*inch))
 doc=SimpleDocTemplate(OUT,pagesize=letter,leftMargin=0.5*inch,rightMargin=0.5*inch,topMargin=0.45*inch,bottomMargin=0.6*inch)
 doc.build(s,onFirstPage=foot,onLaterPages=foot)
 print(OUT,A,Bt,A+Bt)

@@ -79,11 +79,11 @@ f.append(Spacer(1,6))
 f.append(p('Summary by category',H2))
 d=[['Category','Amount']]+[[c,m(v)] for c,v in sorted(cats.items(),key=lambda x:-x[1])]+[['TOTAL REMODEL MATERIALS',m(tot_in)]]
 f.append(tbl(d,[4.8*inch,1.4*inch],bold_last=True))
-FL=[("Interior paint and texture (2,514 sq ft x $3.50)",8799),("Interior doors",880),("Exterior doors",800),("Trim / molding",300),("Checos",300),("Toilet and sink install",400),("Water plumbing",1800),("Tile",900),("Cabinet refacing",900),("Ceiling fans",600),("Bathroom exhaust fans",150),("Light fixtures replaced",200),("Interior outlets replaced",400),("Switches replaced",450),("GFCI / breaker outlets",200),("Paint and sand front posts",700),("Steps",800),("Clean carpet and demo",500)]
+FL=[("Interior paint and texture (2,514 sq ft x $3.50)",8799),("Interior doors",880),("Exterior doors",800),("Trim / molding",300),("Checos",300),("Toilet and sink install",400),("Water plumbing",1800),("Tile",900),("Cabinet refacing",900),("Ceiling fans",600),("Bathroom exhaust fans",150),("Light fixtures replaced",200),("Interior outlets replaced",400),("Switches replaced",450),("GFCI / breaker outlets",200),("Paint and sand front posts",700),("Steps",800),("Carpet demo",500)]
 per_apt=sum(x[1] for x in FL)
 fl_total=per_apt*2+2250+3727
 mat_extra=1596.00+380.00
-crew=2220.00
+crew=2220.00+2200.00+2025.00
 lab=1620.00+1440.00+crew
 f.append(p('Materials and labor - no markup',H2))
 d=[['','Amount'],
@@ -99,7 +99,9 @@ d=[['','Amount'],
  [p('Stone wall pointing - 1,491 x $2.50',S),m(3727)],
  [p('Porch roof: pressure wash, prep, leveler and Silicone Roofing System - 3 men x 3 days @ $180',S),m(1620.00)],
  [p('Final clean-out of units - 4 men x 2 days @ $180',S),m(1440.00)],
- [p('Crew pay - Patas, Gordo, Juanito (foreman notes total)',S),m(crew)],
+ [p('Crew pay - Patas, Gordo, Juanito (foreman notes)',S),m(2220.00)],
+ [p('Crew pay - 800 + 700 + 700 (foreman notes)',S),m(2200.00)],
+ [p('Crew pay - additional (foreman notes total)',S),m(2025.00)],
  [p('<b>Total labor</b>',S),m(lab+fl_total)],
  [p('<b>MATERIAL AND LABOR</b>',S),''],
  [p('Add 4 exterior water spigots - material and labor, flat',S),m(425.00)],

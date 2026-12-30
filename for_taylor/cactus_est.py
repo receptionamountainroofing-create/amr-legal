@@ -28,21 +28,21 @@ info.setStyle([("BACKGROUND",(0,0),(-1,-1),LIGHT),("VALIGN",(0,0),(-1,-1),"TOP")
 s+=[info,Paragraph("SCOPE OF WORK - HAIL DAMAGE: FOAM ROOF, ROOFTOP EQUIPMENT AND SHINGLE MANSARD",hb)]
 steps=["<b>Clean and prep:</b> pressure wash the entire roof, roof edges and around all rooftop equipment; full dry time before work.",
 "<b>Foam spot repair:</b> repair every hail impact and every damaged and exposed foam area across the roof with new foam, including by hand around every rooftop unit, curb, pipe, conduit, gas line and skylight.",
-"<b>Silicone Roofing System:</b> primer and Uniflex Silicone 44 over the entire roof to manufacturer-required thickness for one continuous, seamless, waterproof roof.",
+"<b>Silicone Roofing System:</b> primer and Uniflex Silicone 44 over the entire roof to manufacturer-required thickness for one continuous, waterproof roof.",
 "<b>Rooftop equipment:</b> detach and reset the 3 evaporative coolers and the AC unit with a crane; reset condensate lines; flash every unit curb and every stand leg with new pitch pans.",
-"<b>Kitchen exhaust fan:</b> detach and reset the kitchen exhaust fan; flash the curb; remove grease-damaged roof around it.",
+"<b>Kitchen exhaust fan:</b> detach and reset the kitchen exhaust fan; flash the curb.",
 "<b>Vents, pipes and skylights:</b> replace the turbine vents and pipe flashings; new skylight flashing.",
 "<b>Shingle mansard:</b> tear off the hail-damaged shingles on the 6 ft mansard around the full building perimeter; new synthetic underlayment, starter, drip edge, laminated shingles and new metal flashing where the mansard meets the roof.",
 "<b>Permit, supervision and clean-up:</b> City of Deming roofing permit; on-site supervision; work scheduled to keep the restaurant open; all debris hauled off; final walk-through with owner."]
 for i,x in enumerate(steps,1): s.append(Paragraph("%d. %s"%(i,x),n))
 F=D("5659"); MS=D("18.36"); MW=D("20.20"); P=D("306")
 L=[("ROOF",),
- ("Clean with pressure/chemical spray","5,659","SF",D("0.40"),F),
+ ("Clean with pressure/chemical spray","5,659","SF",D("0.38"),F),
  ("Foam spot repair - fill hail impacts and repair damaged and exposed foam areas","5,659","SF",D("1.85"),F),
  ("Roofer - labor to repair foam around roof penetrations, HVAC, electrical and gas conduit","6","HR",D("135.74"),D("6")),
  ("Roofer - labor to repair foam around skylights","2.5","HR",D("135.74"),D("2.5")),
- ("Silicone Roofing System - primer","5,659","SF",D("0.75"),F),
- ("Silicone Roofing System - Uniflex Silicone 44, full system","5,659","SF",D("5.88"),F),
+ ("Silicone Roofing System - elastomeric roof primer","56.59","SQ",D("90.65"),D("56.59")),
+ ("Silicone Roofing System - Uniflex Silicone 44, elastomeric roof system (includes 10% waste)","62.25","SQ",D("186.75"),D("62.25")),
  ("ROOFTOP EQUIPMENT",),
  ("Evaporative cooler - detach and reset","3","EA",D("636.95"),D("3")),
  ("Rooftop AC unit - detach and reset","1","EA",D("615.29"),D("1")),

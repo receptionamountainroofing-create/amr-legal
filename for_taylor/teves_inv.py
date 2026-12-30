@@ -61,7 +61,7 @@ s.append(pt);s.append(Spacer(1,4))
 s.append(Paragraph('<b>Request:</b> The repairs are complete. Please release the recoverable depreciation of <b>$4,865.27</b> on Claim JGA8317, payable to the insured and A Mountain Roofing LLC.',B))
 s.append(Paragraph('NOTES',H))
 for x in ['Interior items in the Travelers estimate (TV Room) were not performed by A Mountain Roofing LLC and are not included in this invoice.',
-'Warranty: Silicone Roofing System - 8-Year Workmanship; parapet cap restoration - 3-Year Workmanship; decorative tile reset - 7-Year Workmanship.',
+'Warranty: Silicone Roofing System - 20-Year Manufacturer Warranty and 8-Year Workmanship; parapet cap restoration - 3-Year Workmanship; decorative tile reset - 7-Year Workmanship.',
 'Completion photos: see the attached Completion Photo Report.']:
     s.append(Paragraph('&bull; '+x,B))
 s.append(Spacer(1,8));s.append(Paragraph('Authorized by: A Mountain Roofing LLC, Taylor Gibbs, Owner',B))

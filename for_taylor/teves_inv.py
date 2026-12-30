@@ -15,7 +15,7 @@ def foot(c,d):
     c.saveState();c.setFont('Helvetica',7);c.drawCentredString(letter[0]/2,0.4*inch,'A Mountain Roofing LLC | 7690 Eagle Vista St, Las Cruces, NM 88012 | (575) 640-0794 | NM License #419991 | Page %d'%d.page);c.restoreState()
 m=lambda v:'${:,.2f}'.format(v)
 items=[('Pressure wash and prep entire flat roof surface','2,083.00 SF','$0.40',833.20),
-('Repair blisters and roof defects; seal all penetrations with mastic and embedded reinforcing mesh - 11 scuppers, 9 exhaust caps, 9 pipe jacks (incl. 2 split boot), 1 dome skylight, 7 roof jacks, A/C stands and drains','1.00 LS','$1,250.48',1250.48),
+('Repair blisters and roof defects; seal all penetrations with One Flash and embedded mesh - 11 scuppers, 9 exhaust caps, 9 pipe jacks (incl. 2 split boot), 1 dome skylight, 7 roof jacks, A/C stands and drains','1.00 LS','$1,250.48',1250.48),
 ('Silicone Roofing System - Uniflex Silicone 44 with bleed-blocker primer, applied to 44-mil dry film thickness over the entire flat roof','20.83 SQ','$475.00',9894.25),
 ('Parapet caps - remove loose stucco, bonding agent, embedded fiberglass mesh and Unibond Foam Kote, full length of all caps; seal cap-to-roof transitions','260.00 LF','$12.50',3250.00),
 ('Exterior stucco crack repair - open, clean, bond, mesh and patch','40.00 EA','$90.00',3600.00)]

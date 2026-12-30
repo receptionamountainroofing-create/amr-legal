@@ -36,58 +36,75 @@ steps=["<b>Clean and prep:</b> pressure wash the entire roof, roof edges and aro
 "<b>Shingle mansard:</b> tear off the hail-damaged shingles on the 6 ft mansard around the full building perimeter; new synthetic underlayment, starter, drip edge, laminated shingles and new metal flashing where the mansard meets the roof.",
 "<b>Permit, supervision and clean-up:</b> City of Deming roofing permit; on-site supervision; work scheduled to keep the restaurant open; all debris hauled off; final walk-through with owner."]
 for i,x in enumerate(steps,1): s.append(Paragraph("%d. %s"%(i,x),n))
-F=D("5659"); MS=D("18.36"); MW=D("20.20"); P=D("306")
-L=[("ROOF",),
- ("Clean with pressure/chemical spray","5,659","SF",D("0.38"),F),
- ("Scarify sprayed polyurethane foam roofing (SPF)","5,659","SF",D("1.17"),F),
- ("Re-coat with sprayed polyurethane foam roofing (SPF)","5,659","SF",D("6.30"),F),
- ("Roofer - labor to scarify around roof penetrations, HVAC, electrical and gas conduit","6","HR",D("135.74"),D("6")),
- ("Roofer - labor to scarify around skylights","2.5","HR",D("135.74"),D("2.5")),
- ("Silicone Roofing System - elastomeric roof primer","56.59","SQ",D("90.65"),D("56.59")),
- ("Silicone Roofing System - Uniflex Silicone 44, elastomeric roof system (includes 10% waste)","62.25","SQ",D("186.75"),D("62.25")),
- ("ROOFTOP EQUIPMENT",),
- ("Evaporative cooler - detach and reset","3","EA",D("636.95"),D("3")),
- ("Rooftop AC unit - detach and reset","1","EA",D("615.29"),D("1")),
- ("Crane and operator - 14 ton, 65' boom (2.5 hours per unit, 4 units)","10","HR",D("128.00"),D("10")),
- ("R&amp;R condensate drain line","4","EA",D("76.51"),D("4")),
- ("Curb flashing - rooftop units","64","LF",D("20.13"),D("64")),
- ("Pitch pan - equipment stand legs","16","EA",D("136.58"),D("16")),
- ("Kitchen exhaust fan - remove","1","EA",D("21.07"),D("1")),
- ("Kitchen exhaust fan - install (detach and reset)","1","EA",D("463.39"),D("1")),
- ("Curb flashing - kitchen exhaust fan","12","LF",D("20.13"),D("12")),
- ("R&amp;R roof vent - turbine type","3","EA",D("184.95"),D("3")),
- ("R&amp;R flashing - pipe jack","5","EA",D("65.82"),D("5")),
- ("R&amp;R skylight flashing kit","2","EA",D("118.13"),D("2")),
- ("SHINGLE MANSARD (306 LF x 6 FT)",),
- ("Tear off, haul and dispose of comp. shingles - laminated","18.36","SQ",D("61.25"),MS),
- ("Steep roof charge - tear out (mansard)","18.36","SQ",D("15.33"),MS),
- ("Laminated comp. shingle roofing - w/out felt (includes waste)","20.20","SQ",D("283.22"),MW),
- ("Steep roof charge - replace (mansard)","18.36","SQ",D("40.40"),MS),
- ("Roofing felt - synthetic underlayment","18.36","SQ",D("47.48"),MS),
- ("Asphalt starter - universal starter course","306","LF",D("2.16"),P),
- ("Drip edge","306","LF",D("3.11"),P),
- ("R&amp;R counterflashing - apron flashing at roof-to-mansard transition","306","LF",D("11.49"),P),
- ("GENERAL",),
- ("Dumpster load - approx. 30 yards, 5-7 tons","2","EA",D("871.00"),D("2")),
- ("Roofing permit","1","EA",D("200.00"),D("1")),
- ("Supervision / project management","12","HR",D("72.06"),D("12"))]
-rows=[[Paragraph(x,nb if i==0 else nbr) for i,x in enumerate(["Description","Qty","Unit","Unit Price","Amount"])]]
-sub=D(0)
-secs=[]
+F=D("5659"); MS=D("18.36"); P=D("306")
+MW=D("20.33")   # 18.36 SQ + 10% waste = 20.20, rounded up to the next 1/3 SQ the way Xactimate does
+# (description, note, qty, unit, unit price)
+L=[("Roof1 - Flat Roof (SPF)","5,659.00 Surface Area &nbsp;&nbsp; 56.59 Number of Squares &nbsp;&nbsp; 306.00 Total Perimeter Length &nbsp;&nbsp; Pitch 0/12"),
+ ("Clean with pressure/chemical spray","",F,"SF",D("0.38")),
+ ("Scarify Sprayed Polyurethane Foam Roofing (SPF)","Hail impacts spread across the entire roof surface.",F,"SF",D("1.17")),
+ ("Re-coat with Sprayed Polyurethane Foam Roofing (SPF)","Core sample: sound foam over existing roof and wood deck.",F,"SF",D("6.30")),
+ ("Roofer - per hour","Labor to scarify around roof penetrations and HVAC, and electrical and gas conduit.",D("6"),"HR",D("135.74")),
+ ("Roofer - per hour","Labor to scarify around skylights.",D("2.5"),"HR",D("135.74")),
+ ("Silicone Roofing System - Elastomeric roof primer","",D("56.59"),"SQ",D("90.65")),
+ ("Silicone Roofing System - Uniflex Silicone 44 (elastomeric roof system)","Includes 10% waste.",D("62.25"),"SQ",D("186.75")),
+ ("Roof1 - Rooftop Equipment","3 evaporative coolers, 1 AC unit, kitchen exhaust fan, 3 turbines, 2 skylights, 5 pipes"),
+ ("Evaporative cooler - Detach & reset","Detach and reset to facilitate roof replacement.",D("3"),"EA",D("636.95")),
+ ("Central air - condenser unit - Detach & reset","Rooftop AC unit.",D("1"),"EA",D("615.29")),
+ ("Crane and operator - 14 ton capacity - 65' extension boom","2.5 hours per rooftop unit, 4 units.",D("10"),"HR",D("128.00")),
+ ("R&amp;R Condensate drain line","",D("4"),"EA",D("76.51")),
+ ("R&amp;R Curb flashing - PVC/TPO","Rooftop unit curbs.",D("64"),"LF",D("19.61")),
+ ("Pitch pan / pocket - PVC/TPO/Rubber","Equipment stand legs.",D("16"),"EA",D("136.58")),
+ ("Remove Exhaust fan - large room","Kitchen exhaust fan.",D("1"),"EA",D("21.07")),
+ ("Install Exhaust fan - large room","Kitchen exhaust fan.",D("1"),"EA",D("463.39")),
+ ("R&amp;R Curb flashing - PVC/TPO","Kitchen exhaust fan curb.",D("12"),"LF",D("19.61")),
+ ("R&amp;R Roof vent - turbine type","",D("3"),"EA",D("184.92")),
+ ("R&amp;R Flashing - pipe jack","",D("5"),"EA",D("65.81")),
+ ("R&amp;R Skylight flashing kit - dome","",D("2"),"EA",D("118.13")),
+ ("Roof2 - Shingle Mansard","306.00 LF x 6.00 FT &nbsp;&nbsp; 1,836.00 Surface Area &nbsp;&nbsp; 18.36 Number of Squares &nbsp;&nbsp; 4 corners"),
+ ("Tear off, haul and dispose of comp. shingles - Laminated","",MS,"SQ",D("61.25")),
+ ("Steep Roof Charge, Asphalt Shingle Roof, 10/12-12/12 - Tear Out","",MS,"SQ",D("15.33")),
+ ("Laminated - comp. shingle rfg. - w/out felt","18.36 SQ + 10% waste, rounded to the next 1/3 SQ.",MW,"SQ",D("283.22")),
+ ("Steep Roof Charge, Asphalt Shingle Roof, 10/12-12/12 - Replace","",MS,"SQ",D("40.40")),
+ ("Roofing felt - synthetic underlayment","",MS,"SQ",D("47.48")),
+ ("Asphalt starter - universal starter course","Mansard eave.",P,"LF",D("2.16")),
+ ("Drip edge","Mansard eave.",P,"LF",D("3.11")),
+ ("Hip / Ridge cap - Standard profile - composition shingles","4 mansard corners x 6 ft.",D("24"),"LF",D("6.56")),
+ ("R&amp;R Counterflashing - Apron flashing","Where the mansard meets the flat roof.",P,"LF",D("11.49")),
+ ("General","",),
+ ("Dumpster load - Approx. 30 yards, 5-7 tons of debris","Foam grindings and shingle tear-off.",D("2"),"EA",D("871.00")),
+ ("Roofing Permit","City of Deming.",D("1"),"EA",D("200.00")),
+ ("Supervision / Project Management - per hour","",D("12"),"HR",D("72.06"))]
+def q(v,u):
+    v=D(v); return "{:,.2f} {}".format(v,u)
+sm=ParagraphStyle("sm",parent=n,fontSize=7.8,leading=9.5,textColor=colors.HexColor("#555555"))
+H=["","DESCRIPTION","QUANTITY","UNIT PRICE","O&amp;P","RCV"]
+rows=[[Paragraph("<b>%s</b>"%h,nbr if i>1 else nb) for i,h in enumerate(H)]]
+sub=D(0); op_t=D(0); secs=[]; k=0
 for it in L:
-    if len(it)==1:
-        secs.append(len(rows)); rows.append([Paragraph("<b>%s</b>"%it[0],n),"","","",""]); continue
-    d,q,u,p,qq=it
-    a=r2(p*qq); sub+=a
-    rows.append([Paragraph(d,n),Paragraph(q,nr),Paragraph(u,nr),Paragraph(m(p),nr),Paragraph(m(a),nr)])
-oh=r2(sub*D("0.10")); pr=r2(sub*D("0.10")); tax=r2((sub+oh+pr)*TAX); tot=sub+oh+pr+tax
-k0=len(rows)
-rows+=[[Paragraph("Subtotal",nr),"","","",Paragraph(m(sub),nr)],[Paragraph("Overhead (10%)",nr),"","","",Paragraph(m(oh),nr)],[Paragraph("Profit (10%)",nr),"","","",Paragraph(m(pr),nr)],[Paragraph("NM GRT - Deming (8.25%)",nr),"","","",Paragraph(m(tax),nr)],[Paragraph("<b>Total</b>",nbr),"","","",Paragraph("<b>%s</b>"%m(tot),nbr)]]
-t=Table(rows,repeatRows=1,colWidths=[W-3.3*inch,0.6*inch,0.5*inch,1.0*inch,1.2*inch])
-sty=[("BACKGROUND",(0,0),(-1,0),LIGHT),("LINEBELOW",(0,0),(-1,0),0.6,NAVY),("VALIGN",(0,0),(-1,-1),"TOP"),("LINEBELOW",(0,1),(-1,k0-1),0.25,colors.HexColor("#DDDDDD")),("LINEABOVE",(0,k0),(-1,k0),0.8,NAVY),("LINEABOVE",(0,k0+4),(-1,k0+4),1.2,NAVY),("BACKGROUND",(0,k0+4),(-1,k0+4),LIGHT)]
-for i in secs: sty+=[("SPAN",(0,i),(-1,i)),("BACKGROUND",(0,i),(-1,i),colors.HexColor("#F6F8FA"))]
-for i in range(k0,len(rows)): sty.append(("SPAN",(0,i),(3,i)))
-t.setStyle(sty); s+=[Spacer(1,8),Paragraph("ESTIMATE",hb),t]
+    if len(it)==2:
+        secs.append(len(rows)); rows.append([Paragraph("<b>%s</b><br/>%s"%(it[0],"<font size=7.8 color='#555555'>%s</font>"%it[1] if it[1] else ""),n),"","","","",""]); continue
+    d,note,qq,u,p=it; k+=1
+    a=r2(p*qq); op=r2(a*D("0.20")); sub+=a; op_t+=op
+    rows.append([Paragraph("%d."%k,n),Paragraph(d+("<br/><font size=7.8 color='#555555'>%s</font>"%note if note else ""),n),Paragraph(q(qq,u),nr),Paragraph("{:,.2f}".format(p),nr),Paragraph("{:,.2f}".format(op),nr),Paragraph("{:,.2f}".format(a+op),nr)])
+oh=r2(sub*D("0.10")); pr=op_t-oh; rcv=sub+op_t; tax=r2(rcv*TAX); tot=rcv+tax
+CW=[0.3*inch,W-4.25*inch,1.05*inch,0.85*inch,0.85*inch,1.2*inch]
+GR=colors.HexColor("#DDDDDD")
+ht=Table([rows[0]],colWidths=CW); ht.setStyle([("BACKGROUND",(0,0),(-1,0),LIGHT),("LINEBELOW",(0,0),(-1,0),0.6,NAVY),("LEFTPADDING",(0,0),(-1,-1),3),("RIGHTPADDING",(0,0),(-1,-1),3)])
+s+=[Spacer(1,8),Paragraph("ESTIMATE",hb)]
+bounds=secs+[len(rows)]
+for j in range(len(secs)):
+    last=(j==len(secs)-1)
+    part=([] if last else [rows[0]])+rows[bounds[j]:bounds[j+1]]
+    h0=0 if last else 1
+    st=Table(part,colWidths=CW,repeatRows=h0)
+    st.setStyle(([] if last else [("BACKGROUND",(0,0),(-1,0),LIGHT),("LINEBELOW",(0,0),(-1,0),0.6,NAVY)])+[("SPAN",(0,h0),(-1,h0)),("BACKGROUND",(0,h0),(-1,h0),colors.HexColor("#F6F8FA")),("VALIGN",(0,0),(-1,-1),"TOP"),("LINEBELOW",(0,0),(-1,-1),0.25,GR),("LEFTPADDING",(0,0),(-1,-1),3),("RIGHTPADDING",(0,0),(-1,-1),3)])
+    s.append(KeepTogether([st]) if len(part)<=6 else st); s.append(Spacer(1,4))
+tr=[]
+for lab,v,b in [("Line Item Total",sub,0),("Overhead (10%)",oh,0),("Profit (10%)",pr,0),("Replacement Cost Value",rcv,1),("NM Gross Receipts Tax - Deming (8.25%)",tax,0),("Total",tot,1)]:
+    tr.append([Paragraph(("<b>%s</b>" if b else "%s")%lab,nbr),Paragraph(("<b>%s</b>" if b else "%s")%m(v),nbr)])
+tt=Table(tr,colWidths=[W-1.2*inch,1.2*inch]); tt.setStyle([("LINEABOVE",(0,0),(-1,0),0.8,NAVY),("LINEABOVE",(0,5),(-1,5),1.2,NAVY),("BACKGROUND",(0,5),(-1,5),LIGHT),("RIGHTPADDING",(0,0),(-1,-1),3)])
+s.append(KeepTogether([tt]))
+
 
 mt=Table([[Paragraph("<b>Foam</b>",n),Paragraph("Sprayed polyurethane foam roofing (SPF)",n)],[Paragraph("<b>Silicone roof system</b>",n),Paragraph("Uniflex Silicone 44",n)],[Paragraph("<b>Detail sealant</b>",n),Paragraph("Uniflex One Flash",n)],[Paragraph("<b>Mansard</b>",n),Paragraph("Laminated asphalt shingles, synthetic underlayment, starter, drip edge, apron flashing",n)],[Paragraph("<b>Reinforcement</b>",n),Paragraph("Polyester reinforcing mesh at all penetrations, curbs and transitions",n)]],colWidths=[W*0.3,W*0.7])
 mt.setStyle([("LINEBELOW",(0,0),(-1,-1),0.25,colors.HexColor("#DDDDDD"))]); s.append(KeepTogether([Paragraph("Materials",hb),mt]))
@@ -107,4 +124,4 @@ for i in range(0,len(cells),2):
     grid.append([cells[i][0],cells[i+1][0]]); grid.append([cells[i][1],cells[i+1][1]])
 g=Table(grid,colWidths=[W*0.5,W*0.5]); g.setStyle([("ALIGN",(0,0),(-1,-1),"CENTER"),("VALIGN",(0,0),(-1,-1),"TOP"),("BOTTOMPADDING",(0,0),(-1,-1),4)])
 s+=[PageBreak(),Paragraph("PHOTOS",hb),g]
-doc.build(s,onFirstPage=footer,onLaterPages=footer); print(sub,tax,tot)
+doc.build(s,onFirstPage=footer,onLaterPages=footer); print(sub,op_t,rcv,tax,tot)

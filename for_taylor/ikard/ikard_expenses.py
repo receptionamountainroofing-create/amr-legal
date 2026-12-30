@@ -1,0 +1,102 @@
+import re, sys
+from reportlab.lib.pagesizes import letter
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib import colors
+from reportlab.lib.units import inch
+exec(open('/tmp/claude-0/s/596537458016/scratchpad/ikard/paper.py').read())
+
+# Email-only purchases (not in the paper stack)
+E = [
+("E-01","2026-10-29","ABC Interiors / L&W Supply (PO majestic ridge)",108.15,[("Unicoat pre-mix stucco base 80 lb (10) + card fee",108.15,"")],"Email ticket 1019777083"),
+("E-02","2026-10-31","Lowe's Las Cruces (PO megestic ridge)",778.00,[("Sunset 36x81 almond security screen doors (2)",778.00,"")],"Email receipt, invoice 70198"),
+("E-03","2026-11-19","Lowe's N. El Paso (PO magestic ridge)",421.09,[("Sunset 32x81 white security screen door (1)",389.00,"")],"Email receipt, invoice 90841"),
+("E-04","2026-12-04","Foxworth-Galbraith (SO 20261950)",1324.71,[("Unit B interior doors: 1 fiberglass 6-panel exterior, 8 Colonist interior, 2 bifolds",1324.71,"")],"Matches Foxworth quote 21751, ref 2927 Majestic Ridge B"),
+]
+# Email purchases that are probably NOT this job (questions)
+EQ = [
+("Home Depot online 9/19","Outdoor LED strip light 32.8 ft",115.71),
+("Home Depot online 9/20","LED strip lights, drivers, Wi-Fi remotes, puck light",598.53),
+("Home Depot 9/27","Henry 289 roof sealant (4), ElastoTape, hose",214.43),
+("McCoy's 9/22","Roof fabric and granules",21.85),
+]
+
+def cat(d):
+    s=d.lower()
+    if 'security' in s or 'sunburst' in s: return 'Security screen doors / exterior door'
+    if 'foxworth' in s or 'interior doors' in s or 'knob' in s or 'brick mould' in s or 'casing' in s or 'door stop' in s or 'hardboard' in s or 'poplar' in s or '1x2' in s or '1x6' in s or 'shims' in s or 'one-way' in s or 'dowel' in s or 'wood glue' in s or 'staples' in s: return 'Doors, trim and hardware'
+    if 'tile' in s or 'mortar' in s or 'grout' in s or 'prim grip' in s or 'acrylpro' in s or 'underlayment' in s or 'rubi' in s or 'qep' in s or 'kraflex' in s: return 'Tile and flooring'
+    if any(k in s for k in ['pex','sharkbite','push','moen','faucet','supply line','nipple','ptfe','crimp','trap','drain','gasket','washing machine','pvc cement','copper','flex coupling','extension tube','dwv']): return 'Plumbing'
+    if any(k in s for k in ['fan','light','outlet','gfci','plate','switch','smoke','voltage','wire','nutone','vanity','return air','hex bolt']): return 'Electrical, lighting and fans'
+    if any(k in s for k in ['paint','primer','popcorn','knockdown','texture','orange peel','block-it','stain','ready seal','joint tape','drywall','sponge','pole','spray']): return 'Paint, texture and drywall'
+    if any(k in s for k in ['stucco','quikrete','concrete','mortar mix','block']): return 'Concrete and stucco'
+    if 'dump' in s: return 'Dump fees'
+    return 'Tools, fasteners and supplies'
+
+rows=[]; excl=[]; ques=[]
+for (rid,dt,ven,tot,items,note) in P+E:
+    s=sum(a for _,a,_ in items)
+    k=tot/s if s else 1
+    for d,a,f in items:
+        amt=round(a*k,2)
+        if f=='X': excl.append((dt,ven,d,amt,'Personal / food'))
+        elif f=='OTHER': excl.append((dt,ven,d,amt,'Other job (Redmond Rd)'))
+        elif f=='Q': ques.append((dt,ven,d,amt))
+        else: rows.append((dt,ven,d,amt,cat(d+' '+ven if 'Foxworth' in ven else d),rid))
+
+rows.sort(); tot_in=round(sum(r[3] for r in rows),2)
+cats={}
+for r in rows: cats[r[4]]=cats.get(r[4],0)+r[3]
+
+ss=getSampleStyleSheet()
+H=ParagraphStyle('h',parent=ss['Heading1'],fontSize=16,spaceAfter=4)
+H2=ParagraphStyle('h2',parent=ss['Heading2'],fontSize=12,spaceBefore=10,spaceAfter=4)
+N=ParagraphStyle('n',parent=ss['Normal'],fontSize=9,leading=11)
+S=ParagraphStyle('s',parent=N,fontSize=7.5,leading=9)
+def p(t,st=N): return Paragraph(t.replace('&','&amp;'),st)
+def m(x): return f"${x:,.2f}"
+def tbl(data,widths,hdr=True,bold_last=False):
+    t=Table(data,colWidths=widths,repeatRows=1 if hdr else 0)
+    st=[('GRID',(0,0),(-1,-1),0.3,colors.grey),('VALIGN',(0,0),(-1,-1),'TOP'),('FONTSIZE',(0,0),(-1,-1),8)]
+    if hdr: st+= [('BACKGROUND',(0,0),(-1,0),colors.HexColor('#1f3a5f')),('TEXTCOLOR',(0,0),(-1,0),colors.white)]
+    if bold_last: st+=[('BACKGROUND',(0,-1),(-1,-1),colors.HexColor('#e8eef5'))]
+    t.setStyle(TableStyle(st)); return t
+
+out='/home/user/amr-legal/for_taylor/ikard/Ikard_2927_Majestic_Ridge_Remodel_Materials.pdf'
+doc=SimpleDocTemplate(out,pagesize=letter,leftMargin=0.5*inch,rightMargin=0.5*inch,topMargin=0.5*inch,bottomMargin=0.5*inch)
+f=[]
+f.append(p('Remodel Materials - 2927 Majestic Ridge, Las Cruces NM',H))
+f.append(p('Owner: Paul Ikard / Desert Oasis Leasing. Contractor: A Mountain Roofing LLC. Purchases Sep 19 - Dec 4, 2026. Built from 52 paper receipt photos plus Home Depot, Lowe\'s, Foxworth and L&W emails. Amounts include sales tax where the store charged it.'))
+f.append(Spacer(1,6))
+f.append(p('Summary by category',H2))
+d=[['Category','Amount']]+[[c,m(v)] for c,v in sorted(cats.items(),key=lambda x:-x[1])]+[['TOTAL REMODEL MATERIALS',m(tot_in)]]
+f.append(tbl(d,[4.8*inch,1.4*inch],bold_last=True))
+f.append(p('Security screen doors - 8 total',H2))
+d=[['Date','Store','Doors','Total paid'],
+ ['10/31','Lowe\'s Las Cruces (PO megestic ridge)','2 - 36x81 almond','$778.00'],
+ ['10/31','Lowe\'s El Paso (code 2927 majestic)','3 - 32in almond, 2 - 36in almond','$2,105.46'],
+ ['11/19','Lowe\'s N. El Paso (PO magestic ridge)','1 - 32x81 white','$421.09'],
+ ['','','8 security doors','$3,304.55']]
+f.append(tbl(d,[0.6*inch,2.6*inch,2.2*inch,1.0*inch],bold_last=True))
+f.append(p('Also 10/31 Lowe\'s El Paso Rojas: 32in Sunburst RH exterior door $355.06. Plus 10 packs of 4in one-way security screws $160.70 (HD 11/2).',S))
+f.append(PageBreak())
+f.append(p('Every remodel line item',H2))
+d=[['Date','Store','Item','Category','Amount']]
+for dt,ven,it,amt,c,rid in rows:
+    d.append([dt[5:].replace('-','/'),p(ven,S),p(it,S),p(c,S),m(amt)])
+d.append(['','','','TOTAL',m(tot_in)])
+f.append(tbl(d,[0.5*inch,1.7*inch,2.9*inch,1.5*inch,0.8*inch],bold_last=True))
+f.append(p('Excluded - not part of the remodel',H2))
+d=[['Date','Store','Item','Reason','Amount']]+[[dt[5:].replace('-','/'),p(v,S),p(i,S),r,m(a)] for dt,v,i,a,r in sorted(excl)]
+d.append(['','','','TOTAL EXCLUDED',m(sum(x[3] for x in excl))])
+f.append(tbl(d,[0.5*inch,1.8*inch,2.6*inch,1.6*inch,0.9*inch],bold_last=True))
+f.append(p('Also left out: Home Depot and Lowe\'s email orders marked for other jobs (Arnold Palmer Ct, Alamogordo, T or C, Winchester Rd, Deming, Datura), garage pegboard and shop lights, and an HVAC service call for another customer.',S))
+f.append(p('Not counted yet - Taylor to confirm',H2))
+d=[['Date','Store','Item','Amount']]+[[dt[5:].replace('-','/'),p(v,S),p(i,S),m(a)] for dt,v,i,a in sorted(ques)]
+d+= [['',p(a,S),p(b,S),m(c)] for a,b,c in EQ]
+d.append(['','','TOTAL IF ALL ADDED',m(sum(x[3] for x in ques)+sum(x[2] for x in EQ))])
+f.append(tbl(d,[0.5*inch,2.2*inch,3.4*inch,1.0*inch],bold_last=True))
+f.append(Spacer(1,6))
+f.append(p('Open items: (1) Foxworth quote 21746 for Unit A interior doors ($1,324.72) - no invoice found in email; not counted. (2) Ceiling fans and exterior lights were bought twice (9/30 and 10/5) - 6 fans and 4 lights total; both counted. (3) One paper Home Depot receipt (9/23 10:50 AM) has the total covered; the subtotal is used.',S))
+doc.build(f)
+print(out, tot_in, len(rows), round(sum(x[3] for x in excl),2), round(sum(x[3] for x in ques),2))

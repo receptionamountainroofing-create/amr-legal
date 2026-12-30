@@ -27,7 +27,7 @@ info=Table([[Paragraph('<b>Invoice No.</b>',B),Paragraph('INV-2026-TEVES-FINAL',
 [Paragraph('<b>Carrier</b>',B),Paragraph('Travelers',B),Paragraph('<b>Claim No.</b>',B),Paragraph('JGA8317',B)],
 [Paragraph('<b>Claim Professional</b>',B),Paragraph('Stephan Hertel',B),Paragraph('<b>Carrier Estimate</b>',B),Paragraph('JOHN_TEVES_2, dated 9/24/2026',B)],
 [Paragraph('<b>Insured</b>',B),Paragraph('John Teves',B),Paragraph('<b>Property</b>',B),Paragraph('2662 Prado Del Sol Ave, Las Cruces, NM 88011',B)],
-[Paragraph('<b>Work Status</b>',B),Paragraph('Complete',B),Paragraph('<b>Date Completed</b>',B),Paragraph('____________________',B)]],colWidths=[1.25*inch,2.35*inch,1.3*inch,2.6*inch])
+[Paragraph('<b>Work Status</b>',B),Paragraph('Complete',B),Paragraph('<b>Date Completed</b>',B),Paragraph('December 26, 2026',B)]],colWidths=[1.25*inch,2.35*inch,1.3*inch,2.6*inch])
 info.setStyle(TableStyle([('GRID',(0,0),(-1,-1),0.4,colors.grey),('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,0),(0,-1),LB),('BACKGROUND',(2,0),(2,-1),LB)]))
 s.append(info)
 s.append(Paragraph('SCOPE OF REPAIR',H))

@@ -105,7 +105,10 @@ d=[['','Amount'],
  [p('<b>Total labor</b>',S),m(lab+fl_total)],
  [p('<b>MATERIAL AND LABOR</b>',S),''],
  [p('Add 4 exterior water spigots - material and labor, flat',S),m(425.00)],
- [p('<b>JOB TOTAL</b>',S),m(tot_in+mat_extra+lab+425.00+fl_total)]]
+ [p('<b>JOB TOTAL - REMODEL</b>',S),m(tot_in+mat_extra+lab+425.00+fl_total)],
+ [p('<b>UNPAID - PRIOR INVOICE</b>',S),''],
+ [p('INV-2026-IKARD-001, 9/14/2026 - stucco cap, stucco patches, viga stucco, fascia, decking, additional work, roof maintenance (not paid)',S),m(14297.25)],
+ [p('<b>TOTAL OWED BY PAUL</b>',S),m(tot_in+mat_extra+lab+425.00+fl_total+14297.25)]]
 t=tbl(d,[5.4*inch,1.2*inch],bold_last=True)
 f.append(t)
 f.append(PageBreak())

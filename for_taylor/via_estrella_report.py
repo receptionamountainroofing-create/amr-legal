@@ -58,7 +58,7 @@ ft=Table([[Paragraph(str(x),ParagraphStyle('x',parent=B,fontSize=8.8,leading=11.
 ft.setStyle(TableStyle([('GRID',(0,0),(-1,-1),0.4,colors.grey),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#1f3a5f')),('TEXTCOLOR',(0,0),(-1,0),colors.white),('VALIGN',(0,0),(-1,-1),'TOP')]))
 ft._argW;s.append(ft)
 s.append(Paragraph('Interior thermal scan',H))
-s.append(Paragraph('Interior ceilings were scanned with a thermal imaging camera. The cooler (blue and purple) areas line up with the freshly patched ceiling areas where the earlier leaks were. These match the roof areas that have now been sealed by the new roof installation. The garage skylight shows an active leak on the scan, which comes from the failed skylight seals. All thermal scan photos are included in this report.',B))
+s.append(Paragraph('Interior ceilings were scanned with a thermal imaging camera. The cooler (blue and purple) areas line up with the freshly patched ceiling areas where the earlier leaks were. These match the roof areas that have now been sealed by the new roof installation. The garage skylight shows an active leak on the scan, which comes from the failed skylight seals. The kitchen skylight was also scanned and shows cooler areas at the skylight well. All thermal scan photos are included in this report.',B))
 s.append(PageBreak())
 s.append(Paragraph('Photos - Skylights (one of each of the 7)',H))
 s.append(grid([('02.jpg','Skylight 1 - failed caulking at frame'),('03.jpg','Skylight 2 - failed caulking at frame'),
@@ -72,7 +72,11 @@ s.append(grid([('38.jpg','Small area with slightly off weld - noted'),('42.jpg',
  ('13.jpg','Roof overview'),('22.jpg','Roof overview - new roof installation')]))
 s.append(PageBreak())
 s.append(Paragraph('Photos - Garage skylight (active leak)',H))
-s.append(grid([('g48.jpg','Garage skylight - interior'),('g49.jpg','Garage skylight - thermal scan showing active leak at the skylight')],cols=2,w=3.4*inch,maxh=3.6*inch))
+s.append(grid([('g48.jpg','Garage skylight - interior'),('g49.jpg','Garage skylight - thermal scan showing active leak at the skylight'),
+ ('gr1.jpg','Garage skylight - thermal scan, cold wet areas at the skylight'),('gr4.jpg','Garage skylight - interior, damaged drywall next to the skylight well'),
+ ('gr3.jpg','Garage skylight - thermal scan, cooler streak running down from the skylight'),('gr2.jpg','Garage skylight - thermal scan of the ceiling below the skylight')]))
+s.append(PageBreak());s.append(Paragraph('Photos - Kitchen skylight thermal scan',H))
+s.append(grid([('k0%d.jpg'%i,'Kitchen skylight - thermal scan %d, cooler area at the skylight well'%i) for i in range(1,7)]))
 s.append(Paragraph('Photos - Interior thermal scan (all scans)',H))
 s.append(grid([('ir01.jpg','Thermal scan 1'),('ir02.jpg','Thermal scan 2'),('ir03.jpg','Thermal scan 3'),('ir04.jpg','Thermal scan 4'),('ir05.jpg','Thermal scan 5'),('ir06.jpg','Thermal scan 6'),('ir07.jpg','Thermal scan 7'),('ir08.jpg','Thermal scan 8'),('ir09.jpg','Thermal scan 9'),('ir10.jpg','Thermal scan 10'),('ir11.jpg','Thermal scan 11'),('ir12.jpg','Thermal scan 12'),('ir13.jpg','Thermal scan 13'),('g43.jpg','Thermal scan 14 - ceiling near skylight'),('g44.jpg','Thermal scan 15 - ceiling near skylight'),('g45.jpg','Skylight well - interior'),('g46.jpg','Thermal scan 16 - skylight well'),('g47.jpg','Thermal scan 17 - ceiling at skylight')]))
 s.append(Spacer(1,10))

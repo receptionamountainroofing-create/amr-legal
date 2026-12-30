@@ -79,6 +79,9 @@ f.append(Spacer(1,6))
 f.append(p('Summary by category',H2))
 d=[['Category','Amount']]+[[c,m(v)] for c,v in sorted(cats.items(),key=lambda x:-x[1])]+[['TOTAL REMODEL MATERIALS',m(tot_in)]]
 f.append(tbl(d,[4.8*inch,1.4*inch],bold_last=True))
+FL=[("Interior paint and texture (2,514 sq ft x $3.50)",8799),("Interior doors",880),("Exterior doors",800),("Trim / molding",300),("Checos",300),("Toilet and sink install",400),("Water plumbing",1800),("Tile",900),("Cabinet refacing",900),("Ceiling fans",600),("Bathroom exhaust fans",150),("Light fixtures replaced",200),("Interior outlets replaced",400),("Switches replaced",450),("GFCI / breaker outlets",200),("Paint and sand front posts",700),("Steps",800),("Clean carpet and demo",500)]
+per_apt=sum(x[1] for x in FL)
+fl_total=per_apt*2+2250+3727
 mat_extra=1596.00+380.00
 lab=1620.00+1440.00
 f.append(p('Materials and labor - no markup',H2))
@@ -89,14 +92,25 @@ d=[['','Amount'],
  [p('Porch roof: bleed blocker primer - 2 @ $190.00',S),m(380.00)],
  [p('<b>Total materials</b>',S),m(tot_in+mat_extra)],
  [p('<b>LABOR</b>',S),''],
+ [p('Apartment B - foreman labor (detail on next page)',S),m(per_apt)],
+ [p('Apartment C - foreman labor (detail on next page)',S),m(per_apt)],
+ [p('Stucco wall at front - 70 yd x $32',S),m(2250)],
+ [p('Stone wall pointing - 1,491 x $2.50',S),m(3727)],
  [p('Porch roof: pressure wash, prep, leveler and Silicone Roofing System - 3 men x 3 days @ $180',S),m(1620.00)],
  [p('Final clean-out of units - 4 men x 2 days @ $180',S),m(1440.00)],
- [p('<b>Total labor</b>',S),m(lab)],
+ [p('<b>Total labor</b>',S),m(lab+fl_total)],
  [p('<b>MATERIAL AND LABOR</b>',S),''],
  [p('Add 4 exterior water spigots - material and labor, flat',S),m(425.00)],
- [p('<b>JOB TOTAL</b>',S),m(tot_in+mat_extra+lab+425.00)]]
+ [p('<b>JOB TOTAL</b>',S),m(tot_in+mat_extra+lab+425.00+fl_total)]]
 t=tbl(d,[5.4*inch,1.2*inch],bold_last=True)
 f.append(t)
+f.append(PageBreak())
+f.append(p('Foreman labor (from foreman notes, no markup)',H2))
+d=[['Labor per apartment','Amount']]+[[p(a,S),m(b)] for a,b in FL]+[['Per apartment',m(per_apt)]]
+f.append(tbl(d,[5.0*inch,1.4*inch],bold_last=True))
+f.append(Spacer(1,6))
+d=[['','Amount'],['Apartment B',m(per_apt)],['Apartment C',m(per_apt)],[p('Stucco wall at front (70 yd x $32)',S),m(2250)],[p('Stone wall pointing (1,491 x $2.50)',S),m(3727)],['TOTAL FOREMAN LABOR',m(fl_total)]]
+f.append(tbl(d,[5.0*inch,1.4*inch],bold_last=True))
 f.append(p('Security screen doors - 8 total',H2))
 d=[['Date','Store','Doors','Total paid'],
  ['10/31','Lowe\'s Las Cruces (PO megestic ridge)','2 - 36x81 almond','$778.00'],

@@ -15,6 +15,9 @@ E = [
 ("E-06","2026-09-22","McCoy's Las Cruces (invoice 24323065)",21.85,[("Roof fabric and granules - porch roof",21.85,"")],"Porch roof"),
 ("E-07","2026-11-01","Home Depot",13.00,[("Light bulbs (4)",13.00,"")],"Per Taylor, no receipt"),
 ("E-08","2026-09-27","Home Depot (order WN71730722)",214.43,[("Porch roof - Henry 289 roof sealant (4), ElastoTape, hose",214.43,"")],"Email receipt"),
+("E-09","2026-11-19","Foxworth-Galbraith Las Cruces",1873.68,[("Exterior entry doors - remaining 5 of 8 (front and back)",1873.68,"")],"Amex charge 11/19/2026. Foxworth Las Cruces is the door supplier for this job. No invoice in email - ask Foxworth for a copy"),
+("E-10","2026-09-28","Foxworth-Galbraith Las Cruces",181.75,[("Door material",181.75,"")],"Amex charge 9/28/2026, right after the Unit A and B door quotes. No invoice in email"),
+("E-11","2026-10-14","Foxworth-Galbraith Las Cruces",189.18,[("Door material",189.18,"")],"Amex charge 10/14/2026. No invoice in email"),
 ("E-04","2026-12-04","Foxworth-Galbraith (SO 20261950)",1324.71,[("Unit B interior doors: 1 fiberglass 6-panel exterior, 8 Colonist interior, 2 bifolds",1324.71,"")],"Matches quote 21751 (Majestic Ridge B). Paid on Amex 12/04/2026: $1,152.43 + $172.28"),
 ]
 # Email purchases that are probably NOT this job (questions)
@@ -140,15 +143,16 @@ d=[['Date','Store','Doors','Paid with','Total paid'],
  ['11/19',p('Lowe\'s N. El Paso #1137, inv 90841 (PO magestic ridge)',S),p('1 - 32x81 white',S),p('Amex',S),'$421.09'],
  ['','','8 security doors','','$3,304.55']]
 f.append(tbl(d,[0.5*inch,2.4*inch,1.6*inch,1.0*inch,0.9*inch],bold_last=True))
-f.append(p('All 8 security doors are $389 each. The 7 bought in El Paso carried Texas tax ($192.55 total); the 2 bought in Las Cruces had no tax. 4 front + 4 back = 8, matches what was ordered. The Las Cruces pair is not a duplicate - it was a separate pickup Pit paid for; Taylor paid him back.',S))
+f.append(p('All 8 security doors are $389 each. The 6 bought in El Paso carried Texas tax ($192.55 total); the 2 bought in Las Cruces had no tax. 4 front + 4 back = 8, matches what was ordered. The Las Cruces pair is not a duplicate - it was a separate pickup Pit paid for; Taylor paid him back.',S))
 f.append(p('Exterior entry doors found',H2))
 d=[['Date','Source','Door','Paid with','Amount'],
  ['10/16',p('Foxworth LC, quote 21746 (Unit A)',S),p('1 fiberglass 6-panel exterior (in the $1,324.72 order)',S),p('Amex',S),'$314.55'],
  ['12/04',p('Foxworth LC, SO 20261950 (Unit B)',S),p('1 fiberglass 6-panel exterior (in the $1,324.71 order)',S),p('Amex',S),'$314.55'],
  ['10/31',p('Lowe\'s El Paso Rojas #1146, inv 54749',S),p('ReliaBilt 32in Sunburst RH',S),p('Pit (Mastercard), Taylor paid him back',S),'$355.06'],
- ['','','3 exterior doors on record','','$984.16']]
+ ['11/19',p('Foxworth LC (Amex charge, no invoice in email)',S),p('Remaining 5 exterior doors',S),p('Amex',S),'$1,873.68'],
+ ['','','8 exterior doors','','$2,857.84']]
 f.append(tbl(d,[0.5*inch,2.0*inch,2.2*inch,0.9*inch,0.8*inch],bold_last=True))
-f.append(p('8 exterior doors were requested from Foxworth on 10/11 (4 front, 4 back). Only 3 have a receipt. No other Foxworth order or invoice for this job is in email. Foxworth Las Cruces also charged the Amex $1,873.68 on 11/19 with no invoice in email - this may be the other exterior doors.',S))
+f.append(p('8 exterior doors were ordered from Foxworth on 10/11 (4 front, 4 back). Foxworth Las Cruces is the store used for this job\'s doors; the 11/19 charge of $1,873.68 is counted as the remaining 5 doors. Ask Foxworth to email that invoice so it can be attached.',S))
 f.append(p('Also 10/31 Lowe\'s El Paso Rojas: 32in Sunburst RH exterior door $355.06. Plus 10 packs of 4in one-way security screws $160.70 (HD 11/2).',S))
 
 f.append(PageBreak())
@@ -168,20 +172,20 @@ d=[['If the foreman receipt total is used','Amount'],
  [p('Foxworth interior doors, units A and B (Taylor)',S),m(2649.43)],
  [p("Lowe's security screen doors - 8 (Taylor)",S),m(3304.55)],
  [p("Lowe's El Paso (Rojas) Sunburst 32 in door (Taylor)",S),m(355.06)],
+ [p('Foxworth Las Cruces - 5 exterior doors and door material (Taylor, Amex)',S),m(2244.61)],
  [p('Porch roof - silicone, primer, sealant, fabric',S),m(1976+236.28)],
- [p('<b>Materials</b>',S),m(16572+2649.43+3304.55+355.06+1976+236.28)],
+ [p('<b>Materials</b>',S),m(16572+2649.43+3304.55+355.06+2244.61+1976+236.28)],
  [p('Labor (unchanged)',S),m(lab+fl_total)],
  [p('Water spigots',S),m(425)],
- [p('<b>Job total - remodel</b>',S),m(16572+2649.43+3304.55+355.06+1976+236.28+lab+fl_total+425)],
+ [p('<b>Job total - remodel</b>',S),m(16572+2649.43+3304.55+355.06+2244.61+1976+236.28+lab+fl_total+425)],
  [p('Unpaid 9/14 stucco invoice',S),m(14297.25)],
- [p('<b>Total owed by Paul</b>',S),m(16572+2649.43+3304.55+355.06+1976+236.28+lab+fl_total+425+14297.25)]]
+ [p('<b>Total owed by Paul</b>',S),m(16572+2649.43+3304.55+355.06+2244.61+1976+236.28+lab+fl_total+425+14297.25)]]
 f.append(tbl(d,[5.0*inch,1.4*inch],bold_last=True))
 f.append(PageBreak())
 f.append(p('Still no receipt - items Taylor bought or installed',H2))
 d=[['Item','What is on file','Where it probably is']]
 for a,b,c in [
- ('5 more exterior doors','3 of 8 found','Foxworth LC Amex 11/19 $1,873.68 (no invoice in email) - ask Foxworth for invoice'),
- ('GFIs - 8 (4 front, 4 back) with weatherproof covers','2 on paper receipts','Foreman receipts not turned in'),
+ ('GFIs - 8 (4 front, 4 back) with covers','2 on paper receipts','Bought by the foreman, Taylor paid him back - in the foreman receipts not turned in'),
  ('Garbage disposals','None','Foreman receipts not turned in'),
  ('Blinds','None','Foreman receipts not turned in'),
  ('Light switches (most)','A few on paper receipts','Foreman receipts not turned in'),
@@ -194,7 +198,7 @@ for a,b,c in [
 ]: d.append([p(a,S),p(b,S),p(c,S)])
 f.append(tbl(d,[2.0*inch,2.0*inch,2.6*inch]))
 f.append(Spacer(1,6))
-f.append(p('Checked and ruled out for this job: Home Depot H3505-380134 (roof cement, 11/30), H3516-182218 (Alamogordo roof), H3505-372909 (Arnold Palmer tarps), H3505-378882 (impact driver, T or C), H3505-380739 (bonding adhesive), HD online orders (garage LED lights, pegboard, 12/5 tools order), Lowes.com 11/2 roofing nailer, Lowe\'s 11/10 contractor bags (Winchester Rd), Lowe\'s 12/7 lumber. ABC emailed tickets 10/2, 10/29, 11/9, 11/20, 11/25 are for Santa Sabina, Prado del Sol, Webb Rd and unmarked orders. The 9/22 Walmart.com charge of $2,752.52 has no receipt in email.',S))
+f.append(p('Checked and ruled out for this job: Home Depot H3505-380134 (roof cement, 11/30), H3516-182218 (Alamogordo roof), H3505-372909 (Arnold Palmer tarps), H3505-378882 (impact driver, T or C), H3505-380739 (bonding adhesive), HD online orders (garage LED lights, pegboard, 12/5 tools order), Lowes.com 11/2 roofing nailer, Lowe\'s 11/10 contractor bags (Winchester Rd), Lowe\'s 12/7 lumber. ABC emailed tickets 10/2, 10/29, 11/9, 11/20, 11/25 are for Santa Sabina, Prado del Sol, Webb Rd and unmarked orders. The 9/22 Walmart.com charge of $2,752.52 was Taylor\'s garage cabinets.',S))
 f.append(PageBreak()); f.append(p('Every remodel line item',H2))
 d=[['Date','Store','Item','Category','Amount']]
 for dt,ven,it,amt,c,rid in rows:

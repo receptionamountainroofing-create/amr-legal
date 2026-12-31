@@ -120,17 +120,17 @@ d=[['','Amount'],['Apartment B',m(per_apt)],['Apartment C',m(per_apt)],[p('Stucc
 f.append(tbl(d,[5.0*inch,1.4*inch],bold_last=True))
 f.append(p('Security screen doors - 8 total',H2))
 d=[['Date','Store','Doors','Paid with','Total paid'],
- ['10/31',p('Lowe\'s Las Cruces #1158, inv 70198 (PO megestic ridge)',S),p('2 - 36x81 almond',S),p('Mastercard',S),'$778.00'],
+ ['10/31',p('Lowe\'s Las Cruces #1158, inv 70198 (PO megestic ridge)',S),p('2 - 36x81 almond',S),p('Pit (Mastercard), Taylor paid him back',S),'$778.00'],
  ['10/31',p('Lowe\'s El Paso Redd Rd #1152, inv 52792 (code 2927 majestic)',S),p('3 - 32in almond, 2 - 36in almond',S),p('Amex',S),'$2,105.46'],
  ['11/19',p('Lowe\'s N. El Paso #1137, inv 90841 (PO magestic ridge)',S),p('1 - 32x81 white',S),p('Amex',S),'$421.09'],
  ['','','8 security doors','','$3,304.55']]
 f.append(tbl(d,[0.5*inch,2.4*inch,1.6*inch,1.0*inch,0.9*inch],bold_last=True))
-f.append(p('All 8 security doors are $389 each. The 7 bought in El Paso carried Texas tax ($192.55 total); the 2 bought in Las Cruces had no tax. 4 front + 4 back = 8, matches what was ordered. The Las Cruces pair is not a duplicate - it was a separate pickup on the Mastercard.',S))
+f.append(p('All 8 security doors are $389 each. The 7 bought in El Paso carried Texas tax ($192.55 total); the 2 bought in Las Cruces had no tax. 4 front + 4 back = 8, matches what was ordered. The Las Cruces pair is not a duplicate - it was a separate pickup Pit paid for; Taylor paid him back.',S))
 f.append(p('Exterior entry doors found',H2))
 d=[['Date','Source','Door','Paid with','Amount'],
  ['10/16',p('Foxworth LC, quote 21746 (Unit A)',S),p('1 fiberglass 6-panel exterior (in the $1,324.72 order)',S),p('Amex',S),'$314.55'],
  ['12/04',p('Foxworth LC, SO 20261950 (Unit B)',S),p('1 fiberglass 6-panel exterior (in the $1,324.71 order)',S),p('Amex',S),'$314.55'],
- ['10/31',p('Lowe\'s El Paso Rojas #1146, inv 54749',S),p('ReliaBilt 32in Sunburst RH',S),p('Mastercard',S),'$355.06'],
+ ['10/31',p('Lowe\'s El Paso Rojas #1146, inv 54749',S),p('ReliaBilt 32in Sunburst RH',S),p('Pit (Mastercard), Taylor paid him back',S),'$355.06'],
  ['','','3 exterior doors on record','','$984.16']]
 f.append(tbl(d,[0.5*inch,2.0*inch,2.2*inch,0.9*inch,0.8*inch],bold_last=True))
 f.append(p('8 exterior doors were requested from Foxworth on 10/11 (4 front, 4 back). Only 3 have a receipt. No other Foxworth order or invoice for this job is in email. Foxworth Las Cruces also charged the Amex $1,873.68 on 11/19 with no invoice in email - this may be the other exterior doors.',S))

@@ -76,6 +76,21 @@ f=[]
 f.append(p('Materials and Labor - 2927 Majestic Ridge, Las Cruces NM',H))
 f.append(p('Owner: Paul Ikard / Desert Oasis Leasing. Contractor: A Mountain Roofing LLC. Purchases Sep 19 - Dec 4, 2026, plus additional work and labor. Built from 52 paper receipt photos plus Home Depot, Lowe\'s, Foxworth and L&W emails. Amounts include sales tax where the store charged it.'))
 f.append(Spacer(1,6))
+f.append(p('Scope of work - fourplex, 4 units',H2))
+d=[['Work','Units']]
+for a,b in [
+ ('Full interior remodel (see foreman labor)','2 units'),
+ ('New exterior entry doors, front and back','All 4 units'),
+ ('New metal security screen doors, front and back','All 4 units'),
+ ('New light fixtures','All 4 units'),
+ ('GFI outlets - 4 front, 4 back, with covers','All 4 units'),
+ ('Doorbell repair (labor)','2 remodeled units'),
+ ('Rock wall and stucco wall work','Building'),
+ ('Building exterior work, roof stucco paint','Building'),
+ ('Porch, spigots, clean-out, silicone and primer (Taylor-priced work)','Building'),
+]: d.append([p(a,S),p(b,S)])
+f.append(tbl(d,[5.0*inch,1.6*inch]))
+f.append(Spacer(1,6))
 f.append(p('Summary by category',H2))
 d=[['Category','Amount']]+[[c,m(v)] for c,v in sorted(cats.items(),key=lambda x:-x[1])]+[['TOTAL REMODEL MATERIALS',m(tot_in)]]
 f.append(tbl(d,[4.8*inch,1.4*inch],bold_last=True))
@@ -166,7 +181,7 @@ f.append(p('Still no receipt - items Taylor bought or installed',H2))
 d=[['Item','What is on file','Where it probably is']]
 for a,b,c in [
  ('5 more exterior doors','3 of 8 found','Foxworth LC Amex 11/19 $1,873.68 (no invoice in email) - ask Foxworth for invoice'),
- ('GFCIs - 16 (8 per apartment)','2 on paper receipts','Foreman receipts not turned in'),
+ ('GFIs - 8 (4 front, 4 back) with weatherproof covers','2 on paper receipts','Foreman receipts not turned in'),
  ('Garbage disposals','None','Foreman receipts not turned in'),
  ('Blinds','None','Foreman receipts not turned in'),
  ('Light switches (most)','A few on paper receipts','Foreman receipts not turned in'),

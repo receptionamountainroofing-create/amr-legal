@@ -22,6 +22,10 @@ E = [
 ]
 # Email purchases that are probably NOT this job (questions)
 EQ = [
+ ("Home Depot Las Cruces, 12/2 (Amex, no receipt)","December charge during the job - no item detail",1205.35),
+ ("Lowe's Las Cruces, 12/5 (Amex, no receipt)","December charge during the job - no item detail",771.65),
+ ("Home Depot, 12/6 (Amex, no receipt)","December charge during the job - no item detail",183.76),
+ ("Lowe's Las Cruces, 12/8 (Amex, no receipt)","December charge during the job - no item detail",130.66),
 ]
 
 def cat(d):
@@ -83,6 +87,12 @@ f.append(p('Scope of work - fourplex, 4 units',H2))
 d=[['Work','Units']]
 for a,b in [
  ('Full interior remodel (see foreman labor)','2 units'),
+ ('New toilets','2 remodeled units'),
+ ('Bathroom countertops','2 remodeled units'),
+ ('Shower valves, trim and shower parts','2 remodeled units'),
+ ('Tile and porcelain tile','2 remodeled units'),
+ ('Sinks, faucets, disposals, piping and fittings','2 remodeled units'),
+ ('Cabinets, shelving, blinds, switches, ceiling fans','2 remodeled units'),
  ('New exterior entry doors, front and back','All 4 units'),
  ('New metal security screen doors, front and back','All 4 units'),
  ('New light fixtures','All 4 units'),
@@ -90,6 +100,7 @@ for a,b in [
  ('Doorbell repair (labor)','2 remodeled units'),
  ('Rock wall and stucco wall work','Building'),
  ('Building exterior work, roof stucco paint','Building'),
+ ('Concrete mini walls and outer walls, wood beams, yard','Building'),
  ('Porch, spigots, clean-out, silicone and primer (Taylor-priced work)','Building'),
 ]: d.append([p(a,S),p(b,S)])
 f.append(tbl(d,[5.0*inch,1.6*inch]))
@@ -189,7 +200,10 @@ for a,b,c in [
  ('Garbage disposals','None','Foreman receipts not turned in'),
  ('Blinds','None','Foreman receipts not turned in'),
  ('Light switches (most)','A few on paper receipts','Foreman receipts not turned in'),
- ('Toilets and sinks','None (foreman notes: first toilets $650)','Foreman receipts not turned in'),
+ ('New toilets - 2 remodeled units','None (foreman notes: first toilets $650)','Foreman receipts not turned in'),
+ ('Bathroom countertops - 2 remodeled units','None','Foreman receipts not turned in'),
+ ('Shower parts - 2 remodeled units','2 Moen tub/shower valve trims $278 (Lowe\'s 9/19), PEX fittings','Rest in foreman receipts not turned in'),
+ ('Sinks','None','Foreman receipts not turned in'),
  ('Porcelain tile','Only Farmhouse Chestnut tile on file','Foreman receipts not turned in'),
  ('Shelving renewal and cabinet restore material','None','Foreman receipts not turned in'),
  ('Interior paint, exterior stucco paint','Dunn-Edwards $429.78 only','Sherwin-Williams Amex - none of those receipts say Majestic'),
@@ -210,7 +224,7 @@ d=[['Date','Store','Item','Reason','Amount']]+[[dt[5:].replace('-','/'),p(v,S),p
 d.append(['','','','TOTAL EXCLUDED',m(sum(x[3] for x in excl))])
 f.append(tbl(d,[0.5*inch,1.8*inch,2.6*inch,1.6*inch,0.9*inch],bold_last=True))
 f.append(p('Also left out: Home Depot and Lowe\'s email orders marked for other jobs (Arnold Palmer Ct, Alamogordo, T or C, Winchester Rd, Deming, Datura), garage pegboard and shop lights, and an HVAC service call for another customer.',S))
-if ques or EQ: f.append(p('Not counted yet - Taylor to confirm',H2))
+if ques or EQ: f.append(p('Not counted yet - charges during the job with no receipt',H2))
 d=[['Date','Store','Item','Amount']]+[[dt[5:].replace('-','/'),p(v,S),p(i,S),m(a)] for dt,v,i,a in sorted(ques)]
 d+= [['',p(a,S),p(b,S),m(c)] for a,b,c in EQ]
 d.append(['','','TOTAL IF ALL ADDED',m(sum(x[3] for x in ques)+sum(x[2] for x in EQ))])
